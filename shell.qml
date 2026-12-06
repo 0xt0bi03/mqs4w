@@ -41,7 +41,7 @@ PanelWindow{
     Row{
         anchors{
             right: parent.right
-            rightMargin: 10
+            rightMargin: 5
             verticalCenter: parent.verticalCenter
         }
         spacing: 6
