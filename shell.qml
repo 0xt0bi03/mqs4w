@@ -15,12 +15,43 @@ PanelWindow{
     Clock{
         id: clockinstance
     }
+    Battery{
+        id: batteryinstance
+    }
 
-    Pill {
+    Row{
+        id: pillcontainer
+
         anchors.centerIn: parent
-        icon: "󰥔"
-        label: clockinstance.time
-        implicitHeight: bar.implicitHeight - 5
+        spacing: 6
+
+
+        Pill {
+            icon: "󰥔"
+            label: clockinstance.time
+            implicitHeight: bar.implicitHeight - 5
+        }
+        
+    }
+
+    Row{
+        anchors{
+            right: parent.right
+            rightMargin: 10
+            verticalCenter: parent.verticalCenter
+        }
+        spacing: 6
+        
+        Pill {
+            icon: "󰖩"
+            label: "wifiname"
+            implicitHeight: bar.implicitHeight - 5
+        }
+        Pill {
+            icon: batteryinstance.icon
+            label: batteryinstance.percentage+"%"
+            implicitHeight: bar.implicitHeight - 5
+        }
     }
 
 }

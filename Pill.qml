@@ -14,6 +14,9 @@ Rectangle{
     radius: 0
     color: "#32302f"
 
+    border.width: 2
+    border.color: iconcolor
+
     RowLayout{
         id: row
         anchors.centerIn: parent
