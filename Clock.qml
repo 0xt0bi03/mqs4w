@@ -1,13 +1,20 @@
 import Quickshell
 import QtQuick
 
-SystemClock {
-    id: clock
-    precision: SystemClock.Seconds
+Item{
+    implicitHeight: clocktext.implicitHeight
+    implicitWidth: clocktext.implicitWidth
+
+    property string time: Qt.formatDateTime(clock.date, "hh:mm:ss AP")
+
+    SystemClock {
+        id: clock
+        precision: SystemClock.Seconds
+    }
+
+    // Text {
+    //     id: clocktext
+    //     text: Qt.formatDateTime(clock.date, "hh:mm:ss AP")
+    // }
 }
 
-Text {
-    text: Qt.formatDateTime(clock.date, "hh:mm:ss AP")
-    // color: "white"
-    // font.pixelSize: 16
-}

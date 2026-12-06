@@ -3,30 +3,24 @@ import Quickshell
 
 PanelWindow{
     id: bar
-    // width: 200
     anchors{
         top: true;
         left: true;
         right: true;
     }
-
     implicitHeight: 35
     // color: "transparent"
+    color: "red"
 
     Clock{
-        
+        id: clockinstance
     }
 
-
-
-
-
-    // Pill {
-    //     anchors.centerIn: parent
-    //     icon: "󰥔"
-    //     label: "9:41"
-    //     implicitHeight: bar.implicitHeight - 5
-    // }
-
+    Pill {
+        anchors.centerIn: parent
+        icon: "󰥔"
+        label: clockinstance.time
+        implicitHeight: bar.implicitHeight - 5
+    }
 
 }
