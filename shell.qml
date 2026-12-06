@@ -18,6 +18,9 @@ PanelWindow{
     Battery{
         id: batteryinstance
     }
+    Speaker{
+        id:speakerinstance
+    }
 
     Row{
         id: pillcontainer
@@ -50,6 +53,19 @@ PanelWindow{
         Pill {
             icon: batteryinstance.icon
             label: batteryinstance.percentage+"%"
+            implicitHeight: bar.implicitHeight - 5
+        }
+        // Pill {
+        //     icon: speakerinstance.icon
+        //     label: (speakerinstance.sink.audio.volume*100)+"%"
+        //     implicitHeight: bar.implicitHeight - 5
+            
+        // }
+
+        Pill {
+            icon: speakerinstance.icon
+            label: speakerinstance.percentage + "%"
+            visible: speakerinstance.available
             implicitHeight: bar.implicitHeight - 5
         }
     }
