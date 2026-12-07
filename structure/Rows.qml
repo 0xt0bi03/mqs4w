@@ -1,22 +1,6 @@
-// import QtQuick
-// import Quickshell
-
-// Row{
-//     id: pillcontainer
-
-//     // property bool ancs: true
-
-//     // anchors.centerIn: ancs
-//     spacing: 6
-// }
-//     // Pill {
-//     //     icon: "󰥔"
-//     //     label: clockinstance.time
-//     //     implicitHeight: bar.implicitHeight - 5
-//     // }
-
-
+import Quickshell
 import QtQuick
+import "themes"
 
 Row {
     id: pillcontainer

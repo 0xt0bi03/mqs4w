@@ -1,5 +1,7 @@
 import QtQuick
 import Quickshell
+import "themes"
+
 
 PanelWindow{
     id: panel

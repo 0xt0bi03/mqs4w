@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import "themes"
 
 Rectangle{
     id: root

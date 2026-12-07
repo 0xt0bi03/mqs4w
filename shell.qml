@@ -1,6 +1,8 @@
 import QtQuick
 import Quickshell
 import "services"
+import "structure"
+import "themes"
 
 // topbar starts
 Bar{
@@ -18,6 +20,9 @@ Bar{
     }
     Speaker{
         id:speakerinstance
+    }
+    Brightness{
+        id:brightnessinstance
     }
 
 // 3 separate columns of rows, left right and center
@@ -42,6 +47,7 @@ Bar{
             implicitHeight: topbar.implicitHeight - 2
             border.color: Gruvboxd.color27
             iconcolor: Gruvboxd.color27
+            textcolor: Gruvboxd.color13
 
         }
         Pill {
@@ -50,13 +56,16 @@ Bar{
             implicitHeight: topbar.implicitHeight - 2
             border.color: Gruvboxd.color15
             iconcolor: Gruvboxd.color15
+            textcolor: Gruvboxd.color13
         }
         Pill {
-            icon: "󰖩"
-            label: "wifiname"
+            id: brightnesspill
+            icon: "󰃠"
+            label: brightnessinstance.percentage + "%"
             implicitHeight: topbar.implicitHeight - 2
-            border.color: Gruvboxd.color17
-            iconcolor: Gruvboxd.color17
+            border.color: Gruvboxd.color23
+            iconcolor: Gruvboxd.color23
+            textcolor: Gruvboxd.color13
         }
         Pill {
             id: batterypill
@@ -65,6 +74,7 @@ Bar{
             implicitHeight: topbar.implicitHeight - 2
             border.color: Gruvboxd.color19
             iconcolor: Gruvboxd.color19
+            textcolor: Gruvboxd.color13
         }
 
         Pill {
@@ -75,6 +85,7 @@ Bar{
             implicitHeight: topbar.implicitHeight - 2
             border.color: Gruvboxd.color21
             iconcolor: Gruvboxd.color21
+            textcolor: Gruvboxd.color13
         }
     }
 
