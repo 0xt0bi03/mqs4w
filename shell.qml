@@ -24,16 +24,36 @@ Bar{
     Brightness{
         id:brightnessinstance
     }
+    Date{
+        id: dateinstance
+    }
 
 // 3 separate columns of rows, left right and center
 // center row
     Rows{
         align: "center"
         Pill{
-            color: Gruvboxd.color03
             icon: "󰥔"
             label: clockinstance.time
+
             implicitHeight: topbar.implicitHeight - 2
+
+            color: Gruvboxd.color03
+            textcolor: Gruvboxd.color13
+            iconcolor: Gruvboxd.color13
+            bordercolor: Gruvboxd.color13
+        }
+
+        Pill{
+            icon: "󰃭"
+            label: dateinstance.date
+
+            implicitHeight: topbar.implicitHeight - 2
+
+            color: Gruvboxd.color03
+            textcolor: Gruvboxd.color13
+            iconcolor: Gruvboxd.color13
+            bordercolor: Gruvboxd.color13
         }
     }
 
