@@ -8,6 +8,7 @@ Singleton {
 
     // Current brightness percentage.
     property int percentage: 0
+    property string icon: "󰃠"
 
     // Read current brightness.
     Process {

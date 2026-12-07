@@ -24,7 +24,7 @@ Bar{
     Brightness{
         id:brightnessinstance
     }
-    Date{
+    Datenday{
         id: dateinstance
     }
 
@@ -45,8 +45,8 @@ Bar{
         }
 
         Pill{
-            icon: "󰃭"
-            label: dateinstance.date
+            icon: "󰃭 "
+            label: dateinstance.date +" "+ dateinstance.day
 
             implicitHeight: topbar.implicitHeight - 2
 
@@ -80,7 +80,7 @@ Bar{
         }
         Pill {
             id: brightnesspill
-            icon: "󰃠"
+            icon: brightnessinstance.icon
             label: brightnessinstance.percentage + "%"
             implicitHeight: topbar.implicitHeight - 2
             border.color: Gruvboxd.color23
