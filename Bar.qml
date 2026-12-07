@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 
 PanelWindow{
+    id: panel
+    
     property bool topanchor: true;
     property bool leftanchor: true;
     property bool rightanchor: true;
