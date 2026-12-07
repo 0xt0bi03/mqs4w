@@ -27,6 +27,9 @@ Bar{
     Datenday{
         id: dateinstance
     }
+    Power{
+        id:powerinstance
+    }
 
 // 3 separate columns of rows, left right and center
 // center row
@@ -103,6 +106,19 @@ Bar{
             label: speakerinstance.percentage + "%"
             visible: speakerinstance.available
             implicitHeight: topbar.implicitHeight - 2
+            border.color: Gruvboxd.color21
+            iconcolor: Gruvboxd.color21
+            textcolor: Gruvboxd.color13
+        }
+
+        Pill {
+            id: powerpill
+
+            icon: powerinstance.powerbutton
+            // powerinstance.powerbutton.fonti
+            
+            implicitHeight: topbar.implicitHeight - 2
+
             border.color: Gruvboxd.color21
             iconcolor: Gruvboxd.color21
             textcolor: Gruvboxd.color13

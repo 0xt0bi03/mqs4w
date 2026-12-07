@@ -1,6 +1,6 @@
 import Quickshell
 import QtQuick
-import "themes"
+import "../themes"
 
 Row {
     id: pillcontainer

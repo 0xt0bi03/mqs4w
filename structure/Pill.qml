@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import "themes"
+import "../themes"
 
 Rectangle{
     id: root
@@ -22,7 +22,7 @@ Rectangle{
     radius: 0
     color: "#32302f"
 
-    border.width: 2.5
+    border.width: 3
     border.color: bordercolor
 
     RowLayout{
@@ -34,7 +34,7 @@ Rectangle{
             id: icontext
             
             font.family: root.fontfam
-            font.pixelSize: 15
+            font.pixelSize: 18
             
             text: root.icon
             font.bold: true

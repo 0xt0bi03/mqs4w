@@ -43,6 +43,8 @@ QtObject {
             return "󰂀"
         else if (percentage <= 90)
             return "󰂁"
+        else if (percentage == 100)
+            return "󰁹"
         else
             return "󰂂"
     }

@@ -12,6 +12,5 @@ Item{
     SystemClock{
         id: day
         precision: SystemClock.Hours
-
     }
 }

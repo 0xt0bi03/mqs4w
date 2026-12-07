@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
 
-Item {
+QtObject {
     id: root
 
     // Current default audio output.
