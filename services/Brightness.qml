@@ -63,15 +63,16 @@ Singleton {
             return
 
         writer.command = ["brightnessctl", "set", level + "%"]
+        root.percentage = level
         writer.running = true
     }
 
     function increase() {
-        setBrightness(percentage + step)
+        setBrightness(percentage + (step/100))
     }
 
     function decrease() {
-        setBrightness(percentage - step)
+        setBrightness(percentage - (step/100))
     }
 
     // Initial read.
