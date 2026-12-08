@@ -1,24 +1,26 @@
 import QtQuick
 import Quickshell
-import "../themes"
 
-
-PanelWindow{
+PanelWindow {
     id: panel
-    
-    property bool topanchor: true;
-    property bool leftanchor: true;
-    property bool rightanchor: true;
-    anchors{
-        top: topanchor; left: leftanchor; right: rightanchor;
+
+    // Which edges the bar is attached to.
+    property bool topanchor: true
+    property bool leftanchor: true
+    property bool rightanchor: true
+
+    anchors {
+        top: panel.topanchor
+        left: panel.leftanchor
+        right: panel.rightanchor
     }
 
+    // Default bar size. Height is what actually matters for a top bar.
     property int imph: 35
     property int impw: 35
-    implicitHeight: imph
-    implicitWidth: impw
+    implicitHeight: panel.imph
+    implicitWidth: panel.impw
 
     property color bg: "#ffffff"
-    color: bg
-    
+    color: panel.bg
 }

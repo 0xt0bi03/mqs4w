@@ -1,28 +1,29 @@
+pragma Singleton
 
 import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
 
-QtObject {
+Singleton {
     id: root
 
     // Current default audio output.
     readonly property var sink: Pipewire.defaultAudioSink
 
-    // Track the output device.
+    // PipeWire only fills in node data for objects that are being tracked.
     PwObjectTracker {
         objects: [root.sink]
     }
 
-    // Check whether the audio device is ready.
+    // Whether the audio device is ready to be read from / written to.
     readonly property bool available:
         sink !== null && sink.ready && sink.audio !== null
 
-    // Read the actual volume without rounding.
+    // Actual volume (0.0 - 1.0), without rounding.
     readonly property real rawVolume:
         available ? sink.audio.volume : 0.0
 
-    // Display volume as an integer percentage.
+    // Volume as an integer percentage, for display.
     readonly property int percentage:
         Math.round(rawVolume * 100)
 
@@ -30,10 +31,10 @@ QtObject {
     readonly property bool muted:
         available ? sink.audio.muted : true
 
-    // Configure volume increment.
+    // Volume step used by increaseVolume() / decreaseVolume(), in percentage points.
     property real volumeStep: 20
 
-    // Select speaker icon.
+    // Pick a speaker icon.
     readonly property string icon: {
         if (muted || percentage === 0)
             return "󰖁"
@@ -45,40 +46,25 @@ QtObject {
             return "󰕾"
     }
 
-    // Set volume using a percentage.
+    // Set volume from a percentage (0-100) and unmute.
     function setVolume(value) {
-        if (!available) {
-            console.log("Speaker: Audio device unavailable")
+        if (!available)
             return
-        }
 
-        let target = Math.max(0, Math.min(1, value / 100))
-
-        console.log("Requested volume:", target * 100, "%")
-
-        sink.audio.volume = target
+        sink.audio.volume = Math.max(0, Math.min(1, value / 100))
         sink.audio.muted = false
-
-        console.log("PipeWire volume now:", sink.audio.volume * 100, "%")
     }
 
-    // Increase using the actual volume, not rounded percentage.
+    // Step from the real volume, not the rounded percentage, so repeated
+    // steps don't drift.
     function increaseVolume() {
-        console.log("Increase step:", volumeStep)
-
-        let nextVolume = rawVolume + (volumeStep / 100)
-        setVolume(nextVolume * 100)
+        setVolume(rawVolume * 100 + volumeStep)
     }
 
-    // Decrease using the actual volume.
     function decreaseVolume() {
-        console.log("Decrease step:", volumeStep)
-
-        let nextVolume = rawVolume - (volumeStep / 100)
-        setVolume(nextVolume * 100)
+        setVolume(rawVolume * 100 - volumeStep)
     }
 
-    // Toggle mute.
     function toggleMute() {
         if (!available)
             return

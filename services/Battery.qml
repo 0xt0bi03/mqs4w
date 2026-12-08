@@ -1,26 +1,28 @@
+pragma Singleton
 
 import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
 
-QtObject {
+Singleton {
     id: root
 
-    // Get the system's primary battery device.
+    // The system's primary (composite) battery device.
     readonly property var device: UPower.displayDevice
 
-    // Check whether a laptop battery is available.
-    readonly property bool available: device.isLaptopBattery
+    // True when a laptop battery exists. Use this to hide the widget on desktops.
+    readonly property bool available:
+        device !== null && device.isLaptopBattery
 
-    // Get the battery percentage.
-    // UPower provides this value as a fraction (0.0 to 1.0).
-    readonly property int percentage: Math.round(device.percentage * 100)
+    // UPower reports percentage as a fraction (0.0 to 1.0).
+    readonly property int percentage:
+        available ? Math.round(device.percentage * 100) : 0
 
-    // Check whether the battery is charging.
+    // Whether the battery is currently charging.
     readonly property bool charging:
-        device.state === UPowerDeviceState.Charging
+        available && device.state === UPowerDeviceState.Charging
 
-    // Select an icon based on battery level and charging state.
+    // Pick an icon based on charge level and charging state.
     readonly property string icon: {
         if (charging)
             return "󰂄"

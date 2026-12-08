@@ -1,13 +1,30 @@
-import Quickshell
+// import Quickshell
+// import QtQuick
+
+// Item{
+
+//     property string time: Qt.formatDateTime(clock.date, "hh:mm:ss AP")
+
+//     SystemClock {
+//         id: clock
+//         precision: SystemClock.Seconds
+//     }
+// }
+
+
+pragma Singleton
+
 import QtQuick
+import Quickshell
 
-Item{
+Singleton {
+    id: root
 
-    property string time: Qt.formatDateTime(clock.date, "hh:mm:ss AP")
+    // Current time, e.g. "03:07:42 PM".
+    readonly property string time: Qt.formatDateTime(clock.date, "hh:mm:ss AP")
 
     SystemClock {
         id: clock
         precision: SystemClock.Seconds
     }
 }
-

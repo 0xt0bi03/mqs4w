@@ -1,20 +1,26 @@
-
 pragma Singleton
 
 import QtQuick
 import Quickshell
 import Quickshell.Io
 
-QtObject {
+Singleton {
     id: root
 
-    // Brightness percentage
+    // Brightness percentage (1-100).
     property int percentage: 0
 
-    // Brightness icon
+    // Brightness icon.
     property string icon: "󰃠"
 
-    // Read brightness
+    // Becomes true after the first successful read from brightnessctl.
+    // Stays false on machines with no backlight, so the widget can hide itself.
+    property bool available: false
+
+    // Step used by increase() / decrease(), in percentage points.
+    property int step: 5
+
+    // Read brightness. `brightnessctl -m` prints: device,class,current,percent%,max
     Process {
         id: reader
 
@@ -25,69 +31,55 @@ QtObject {
                 const parts = data.trim().split(",")
 
                 if (parts.length >= 4) {
-                    const value = parseInt(
-                        parts[3].replace("%", ""),
-                        10
-                    )
+                    const value = parseInt(parts[3].replace("%", ""), 10)
 
                     if (!isNaN(value)) {
                         root.percentage = value
+                        root.available = true
                     }
                 }
             }
         }
     }
 
-    // Write brightness
+    // Write brightness.
     Process {
         id: writer
 
         onExited: (exitCode, exitStatus) => {
-            if (exitCode === 0) {
+            if (exitCode === 0)
                 reader.running = true
-            } else {
-                console.warn("Failed to set brightness:", exitCode)
-            }
+            else
+                console.warn("Brightness: failed to set brightness, exit code", exitCode)
         }
     }
 
-    // Set brightness
+    // Set brightness to an absolute percentage (clamped to 1-100 so the
+    // screen can never be turned fully black).
     function setBrightness(value) {
-        const level = Math.max(
-            1,
-            Math.min(100, Math.round(value))
-        )
+        const level = Math.max(1, Math.min(100, Math.round(value)))
 
         if (writer.running)
             return
 
-        writer.command = [
-            "brightnessctl",
-            "set",
-            level + "%"
-        ]
-
+        writer.command = ["brightnessctl", "set", level + "%"]
         writer.running = true
     }
 
-    // Increase brightness
     function increase() {
-        setBrightness(percentage + (5/100))
+        setBrightness(percentage + step)
     }
 
-    // Decrease brightness
     function decrease() {
-        setBrightness(percentage - 5)
+        setBrightness(percentage - step)
     }
 
-    // Initial brightness read
-    Component.onCompleted: {
-        reader.running = true
-    }
+    // Initial read.
+    Component.onCompleted: reader.running = true
 
-    // Periodically refresh brightness
+    // Periodically pick up changes made outside the shell (keys, other tools).
     Timer {
-        interval: 100
+        interval: 1000
         repeat: true
         running: true
 

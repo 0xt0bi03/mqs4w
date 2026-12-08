@@ -4,41 +4,23 @@ import "services"
 import "structure"
 import "themes"
 
-// topbar starts
-Bar{
+// Clock, Datenday, Battery, Brightness, Speaker and Power are singletons,
+// so their state is read directly instead of instantiating them here.
+
+Bar {
     id: topbar
     bg: "transparent"
-    property string fontfam: "Iosevka Nerd Font Bold"
-    
+    property string fontfam: "Iosevka Nerd Font"
 
-// instances for calling the functional parts
-    Clock{
-        id: clockinstance
-    }
-    Battery{
-        id: batteryinstance
-    }
-    Speaker{
-        id:speakerinstance
-    }
-    Brightness{
-        id:brightnessinstance
-    }
-    Datenday{
-        id: dateinstance
-    }
-    Power{
-        id:powerinstance
-    }
-
-// 3 separate columns of rows, left right and center
-// center row
-    Rows{
+    // center row
+    Rows {
         align: "center"
-        Pill{
-            icon: "󰥔"
-            label: clockinstance.time
 
+        Pill {
+            icon: "󰥔"
+            label: Clock.time
+
+            fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
             color: Gruvboxd.color03
@@ -47,10 +29,11 @@ Bar{
             bordercolor: Gruvboxd.color13
         }
 
-        Pill{
+        Pill {
             icon: "󰃭 "
-            label: dateinstance.date +" "+ dateinstance.day
+            label: Datenday.date + " " + Datenday.day
 
+            fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
             color: Gruvboxd.color03
@@ -60,69 +43,71 @@ Bar{
         }
     }
 
-// right row
-    Rows{
+    // right row
+    Rows {
         align: "right"
 
+        // Placeholder until a network service exists.
         Pill {
             icon: "󰖩"
             label: "wifiname"
+
+            fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
-            border.color: Gruvboxd.color27
+
+            bordercolor: Gruvboxd.color27
             iconcolor: Gruvboxd.color27
             textcolor: Gruvboxd.color13
+        }
 
-        }
         Pill {
-            icon: "󰖩"
-            label: "wifiname"
+            icon: Brightness.icon
+            label: Brightness.percentage + "%"
+            visible: Brightness.available
+
+            fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
-            border.color: Gruvboxd.color15
-            iconcolor: Gruvboxd.color15
-            textcolor: Gruvboxd.color13
-        }
-        Pill {
-            id: brightnesspill
-            icon: brightnessinstance.icon
-            label: brightnessinstance.percentage + "%"
-            implicitHeight: topbar.implicitHeight - 2
-            border.color: Gruvboxd.color23
+
+            bordercolor: Gruvboxd.color23
             iconcolor: Gruvboxd.color23
             textcolor: Gruvboxd.color13
         }
+
         Pill {
-            id: batterypill
-            icon: batteryinstance.icon
-            label: batteryinstance.percentage+"%"
+            icon: Battery.icon
+            label: Battery.percentage + "%"
+            visible: Battery.available
+
+            fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
-            border.color: Gruvboxd.color19
+
+            bordercolor: Gruvboxd.color19
             iconcolor: Gruvboxd.color19
             textcolor: Gruvboxd.color13
         }
 
         Pill {
-            id: speakerpill
-            icon: speakerinstance.icon
-            label: speakerinstance.percentage + "%"
-            visible: speakerinstance.available
+            icon: Speaker.icon
+            label: Speaker.percentage + "%"
+            visible: Speaker.available
+
+            fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
-            border.color: Gruvboxd.color21
+
+            bordercolor: Gruvboxd.color21
             iconcolor: Gruvboxd.color21
             textcolor: Gruvboxd.color13
         }
 
         Pill {
-            id: powerpill
+            icon: Power.powerbutton
 
-            icon: powerinstance.powerbutton
-            // powerinstance.powerbutton.fonti
-            
+            fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            border.color: Gruvboxd.color21
+            bordercolor: Gruvboxd.color21
             iconcolor: Gruvboxd.color21
             textcolor: Gruvboxd.color13
         }
     }
-
 }
