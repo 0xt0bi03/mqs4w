@@ -45,9 +45,9 @@ Singleton {
             return Gruvboxd.redBright
 
         if (hasWindows(id))
-            return Gruvboxd.greenBright
+            return Gruvboxd.fg0
 
-        return Gruvboxd.bg2
+        return Gruvboxd.bg4
     }
 
     // Id of the focused workspace, or -1 when there is none.
