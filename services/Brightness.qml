@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../structure"
 
 Singleton {
     id: root
@@ -11,7 +12,7 @@ Singleton {
     property int percentage: 0
 
     // Brightness icon.
-    property string icon: "󰃠"
+    property string icon: Icons.brightness
 
     // Becomes true after the first successful read from brightnessctl.
     // Stays false on machines with no backlight, so the widget can hide itself.

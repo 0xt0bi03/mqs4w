@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
+import "../structure"
 
 Singleton {
     id: root
@@ -25,29 +26,29 @@ Singleton {
     // Pick an icon based on charge level and charging state.
     readonly property string icon: {
         if (charging)
-            return "󰂄"
+            return Icons.batteryCharging
 
         if (percentage <= 10)
-            return "󰂎"
+            return Icons.batteryOutline
         else if (percentage <= 20)
-            return "󰁺"
+            return Icons.battery10
         else if (percentage <= 30)
-            return "󰁻"
+            return Icons.battery20
         else if (percentage <= 40)
-            return "󰁼"
+            return Icons.battery30
         else if (percentage <= 50)
-            return "󰁽"
+            return Icons.battery40
         else if (percentage <= 60)
-            return "󰁾"
+            return Icons.battery50
         else if (percentage <= 70)
-            return "󰁿"
+            return Icons.battery60
         else if (percentage <= 80)
-            return "󰂀"
+            return Icons.battery70
         else if (percentage <= 90)
-            return "󰂁"
+            return Icons.battery80
         else if (percentage == 100)
-            return "󰁹"
+            return Icons.batteryFull
         else
-            return "󰂂"
+            return Icons.battery90
     }
 }

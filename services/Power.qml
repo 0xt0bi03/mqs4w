@@ -1,35 +1,15 @@
-// import QtQuick
-// import Quickshell
-// import Quickshell.Io
-
-// Process{
-
-//     property string powerbutton: "󰐥"
-
-//     // command: ["systemctl", "poweroff"]
-//     running: true
-    
-//     stdout: StdioCollector {
-//         onStreamFinished: {
-//             // console.log(this.text.trim())
-//         }
-//     }
-
-
-
-// }
-
 pragma Singleton
 
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../structure"
 
 Singleton {
     id: root
 
     // Power button icon.
-    property string powerbutton: "󰐥"
+    property string powerbutton: Icons.power
 
     // Actions. These only run when called, never on startup.
     function poweroff() { run(["systemctl", "poweroff"]) }

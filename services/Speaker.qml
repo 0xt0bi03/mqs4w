@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
+import "../structure"
 
 Singleton {
     id: root
@@ -37,13 +38,13 @@ Singleton {
     // Pick a speaker icon.
     readonly property string icon: {
         if (muted || percentage === 0)
-            return "󰖁"
+            return Icons.volumeMuted
         else if (percentage <= 33)
-            return "󰕿"
+            return Icons.volumeLow
         else if (percentage <= 66)
-            return "󰖀"
+            return Icons.volumeMedium
         else
-            return "󰕾"
+            return Icons.volumeHigh
     }
 
     // Set volume from a percentage (0-100) and unmute.

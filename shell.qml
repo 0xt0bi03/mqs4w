@@ -4,7 +4,7 @@ import "services"
 import "structure"
 import "themes"
 
-// Clock, Datenday, Battery, Brightness, Speaker and Power are singletons,
+// Clock, Datenday, Battery, Brightness, Speaker, Wifi and Power are singletons,
 // so their state is read directly instead of instantiating them here.
 
 Bar {
@@ -17,7 +17,7 @@ Bar {
         align: "center"
 
         Pill {
-            icon: "󰥔"
+            icon: Icons.clock
             label: Clock.time
 
             fontfam: topbar.fontfam
@@ -30,7 +30,7 @@ Bar {
         }
 
         Pill {
-            icon: "󰃭 "
+            icon: Icons.calendar
             label: Datenday.date + " " + Datenday.day
 
             fontfam: topbar.fontfam
@@ -47,16 +47,42 @@ Bar {
     Rows {
         align: "right"
 
-        // Placeholder until a network service exists.
+        // Placeholder disk reading until a disk service exists.
         Pill {
-            icon: "󰖩"
-            label: "wifiname"
+            icon: Icons.disk
+            label: ""
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
             bordercolor: Gruvboxd.color27
             iconcolor: Gruvboxd.color27
+            textcolor: Gruvboxd.color13
+        }
+
+        // Placeholder memory reading until a memory service exists.
+        Pill {
+            icon: Icons.memory
+            label: "4.68GiB"
+
+            fontfam: topbar.fontfam
+            implicitHeight: topbar.implicitHeight - 2
+
+            bordercolor: Gruvboxd.color27
+            iconcolor: Gruvboxd.color27
+            textcolor: Gruvboxd.color13
+        }
+
+        Pill {
+            icon: Wifi.icon
+            label: Wifi.speed
+            visible: Wifi.available
+
+            fontfam: topbar.fontfam
+            implicitHeight: topbar.implicitHeight - 2
+
+            bordercolor: Gruvboxd.color25
+            iconcolor: Gruvboxd.color25
             textcolor: Gruvboxd.color13
         }
 
