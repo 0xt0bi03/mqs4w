@@ -4,74 +4,112 @@ import "services"
 import "structure"
 import "themes"
 
-// Clock, Datenday, Battery, Brightness, Speaker, Wifi and Power are singletons,
-// so their state is read directly instead of instantiating them here.
+// Clock, Datenday, Battery, Brightness, Speaker, Wifi, Workspaces and Power are
+// singletons, so their state is read directly instead of instantiating them here.
 
 Bar {
     id: topbar
     bg: "transparent"
     property string fontfam: "Iosevka Nerd Font"
 
+    // left row
+    Rows {
+        align: "left"
+
+        // Workspace counter: [1 2 3 4 5 6 7 8 9 0]
+        Rectangle {
+            id: workspaceCounter
+
+            readonly property int cellWidth: 20
+            readonly property int cellHeight: 24
+            readonly property int cellSpacing: 0
+            readonly property int paddingH: 8
+            readonly property int paddingV: 4
+
+            implicitWidth: workspaceRow.width + paddingH * 2
+            implicitHeight: workspaceRow.height + paddingV * 2
+
+            color: Gruvboxd.bg
+            border.width: 3
+            border.color: Gruvboxd.greenBright
+
+            Row {
+                id: workspaceRow
+                anchors.centerIn: parent
+                spacing: workspaceCounter.cellSpacing
+
+                Repeater {
+                    model: Workspaces.ids
+
+                    delegate: Item {
+                        required property int modelData
+
+                        width: workspaceCounter.cellWidth
+                        height: workspaceCounter.cellHeight
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: Workspaces.label(modelData)
+                            color: Workspaces.colorFor(modelData)
+
+                            font.family: topbar.fontfam
+                            font.pixelSize: 16
+                            font.bold: true
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: Workspaces.activate(modelData)
+                        }
+                    }
+                }
+            }
+
+            // Border box that slides to whichever workspace is focused.
+            Rectangle {
+                x: workspaceRow.x
+                    + Workspaces.activeIndex * (workspaceCounter.cellWidth + workspaceCounter.cellSpacing)
+                y: workspaceRow.y
+                width: workspaceCounter.cellWidth
+                height: workspaceCounter.cellHeight
+
+                visible: Workspaces.activeVisible
+                color: "transparent"
+                border.width: 2
+                border.color: Gruvboxd.redBright
+
+                Behavior on x {
+                    NumberAnimation {
+                        duration: 140
+                        easing.type: Easing.OutCubic
+                    }
+                }
+            }
+        }
+    }
+
     // center row
     Rows {
         align: "center"
 
         Pill {
-            icon: Icons.clock
-            label: Clock.time
+            // icon: Icons.clock
+            label: Clock.time + " | " + Datenday.day + " | " + Datenday.date
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            color: Gruvboxd.color03
-            textcolor: Gruvboxd.color13
-            iconcolor: Gruvboxd.color13
-            bordercolor: Gruvboxd.color13
-        }
-
-        Pill {
-            icon: Icons.calendar
-            label: Datenday.date + " " + Datenday.day
-
-            fontfam: topbar.fontfam
-            implicitHeight: topbar.implicitHeight - 2
-
-            color: Gruvboxd.color03
-            textcolor: Gruvboxd.color13
-            iconcolor: Gruvboxd.color13
-            bordercolor: Gruvboxd.color13
+            color: Gruvboxd.bg
+            textcolor: Gruvboxd.fg0
+            iconcolor: Gruvboxd.aquaBright
+            bordercolor: Gruvboxd.aquaBright
         }
     }
 
     // right row
     Rows {
         align: "right"
-
-        // Placeholder disk reading until a disk service exists.
-        Pill {
-            icon: Icons.disk
-            label: ""
-
-            fontfam: topbar.fontfam
-            implicitHeight: topbar.implicitHeight - 2
-
-            bordercolor: Gruvboxd.color27
-            iconcolor: Gruvboxd.color27
-            textcolor: Gruvboxd.color13
-        }
-
-        // Placeholder memory reading until a memory service exists.
-        Pill {
-            icon: Icons.memory
-            label: "4.68GiB"
-
-            fontfam: topbar.fontfam
-            implicitHeight: topbar.implicitHeight - 2
-
-            bordercolor: Gruvboxd.color27
-            iconcolor: Gruvboxd.color27
-            textcolor: Gruvboxd.color13
-        }
 
         Pill {
             icon: Wifi.icon
@@ -81,9 +119,24 @@ Bar {
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            bordercolor: Gruvboxd.color25
-            iconcolor: Gruvboxd.color25
-            textcolor: Gruvboxd.color13
+            bordercolor: Gruvboxd.purpleBright
+            iconcolor: Gruvboxd.purpleBright
+            textcolor: Gruvboxd.fg0
+        }
+
+
+
+        // Placeholder memory reading until a memory service exists.
+        Pill {
+            icon: Icons.memory
+            label: "4.68GiB"
+
+            fontfam: topbar.fontfam
+            implicitHeight: topbar.implicitHeight - 2
+
+            bordercolor: Gruvboxd.redBright
+            iconcolor: Gruvboxd.redBright
+            textcolor: Gruvboxd.fg0
         }
 
         Pill {
@@ -94,9 +147,9 @@ Bar {
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            bordercolor: Gruvboxd.color23
-            iconcolor: Gruvboxd.color23
-            textcolor: Gruvboxd.color13
+            bordercolor: Gruvboxd.orangeBright
+            iconcolor: Gruvboxd.orangeBright
+            textcolor: Gruvboxd.fg0
         }
 
         Pill {
@@ -107,9 +160,9 @@ Bar {
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            bordercolor: Gruvboxd.color19
-            iconcolor: Gruvboxd.color19
-            textcolor: Gruvboxd.color13
+            bordercolor: Gruvboxd.yellowBright
+            iconcolor: Gruvboxd.yellowBright
+            textcolor: Gruvboxd.fg0
         }
 
         Pill {
@@ -120,9 +173,9 @@ Bar {
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            bordercolor: Gruvboxd.color21
-            iconcolor: Gruvboxd.color21
-            textcolor: Gruvboxd.color13
+            bordercolor: Gruvboxd.greenBright
+            iconcolor: Gruvboxd.greenBright
+            textcolor: Gruvboxd.fg0
         }
 
         Pill {
@@ -131,9 +184,36 @@ Bar {
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            bordercolor: Gruvboxd.color21
-            iconcolor: Gruvboxd.color21
-            textcolor: Gruvboxd.color13
+            bordercolor: Gruvboxd.blueBright
+            iconcolor: Gruvboxd.fg0
+            textcolor: Gruvboxd.fg0
         }
     }
 }
+
+
+        // Placeholder disk reading until a disk service exists.
+        // Pill {
+        //     icon: Icons.disk
+        //     label: ""
+
+        //     fontfam: topbar.fontfam
+        //     implicitHeight: topbar.implicitHeight - 2
+
+        //     bordercolor: Gruvboxd.purpleBright
+        //     iconcolor: Gruvboxd.purpleBright
+        //     textcolor: Gruvboxd.fg0
+        // }
+
+
+        // Pill {
+        //     icon: Icons.calendar
+
+        //     fontfam: topbar.fontfam
+        //     implicitHeight: topbar.implicitHeight - 2
+
+        //     color: Gruvboxd.bg
+        //     textcolor: Gruvboxd.fg0
+        //     iconcolor: Gruvboxd.fg0
+        //     bordercolor: Gruvboxd.fg0
+        // }

@@ -8,9 +8,9 @@ Rectangle {
     property string icon: ""
     property string label: ""
 
-    property color textcolor: Gruvboxd.color13
-    property color iconcolor: Gruvboxd.color13
-    property color bordercolor: Gruvboxd.color13
+    property color textcolor: Gruvboxd.fg0
+    property color iconcolor: Gruvboxd.fg0
+    property color bordercolor: Gruvboxd.fg0
 
     property int maxlabelwidth: 400
     property string fontfam: "Iosevka Nerd Font"
@@ -18,7 +18,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 22
     implicitHeight: 35
     radius: 0
-    color: Gruvboxd.color03
+    color: Gruvboxd.bg0_s
 
     border.width: 3
     border.color: root.bordercolor
