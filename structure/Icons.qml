@@ -13,6 +13,9 @@ Singleton {
     readonly property string clock: "󰥔"        // md-clock
     readonly property string calendar: "󰃭"     // md-calendar
 
+    // Launcher
+    readonly property string arch: "\uf303"    // nf-linux-archlinux
+
     // System status
     readonly property string wifi: "󰖩"         // md-wifi
     readonly property string disk: "󰋊"         // md-harddisk

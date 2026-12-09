@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import "launcher"
 import "services"
 import "structure"
 import "themes"
@@ -12,9 +13,36 @@ Bar {
     bg: "transparent"
     property string fontfam: "Iosevka Nerd Font"
 
+    // Floating application launcher, hidden until toggled.
+    Launcher {
+        id: launcher
+        fontfam: topbar.fontfam
+        screen: topbar.screen
+    }
+
     // left row
     Rows {
         align: "left"
+
+        // Launcher button.
+        Pill {
+            id: launcherPill
+            icon: Icons.arch
+
+            fontfam: topbar.fontfam
+            implicitHeight: topbar.implicitHeight - 2
+
+            color: Gruvboxd.bg0_s
+            bordercolor: Gruvboxd.blueBright
+            iconcolor: Gruvboxd.fg
+            textcolor: Gruvboxd.fg
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: launcher.toggleLauncher()
+            }
+        }
 
         // Workspace counter: [1 2 3 4 5 6 7 8 9 0]
         Rectangle {
@@ -126,10 +154,12 @@ Bar {
 
 
 
-        // Placeholder memory reading until a memory service exists.
+        // RAM usage.
         Pill {
-            icon: Icons.memory
-            label: "4.68GiB"
+            id: ram
+            icon: Ram.icon
+            label: Ram.used
+            visible: Ram.available
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2

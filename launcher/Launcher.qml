@@ -1,0 +1,231 @@
+import QtQuick
+import QtQuick.Controls
+import Quickshell
+import Quickshell.Io
+import "../themes"
+
+// Floating application launcher / picker.
+PanelWindow {
+    id: root
+
+    property string fontfam: "Iosevka Nerd Font"
+
+    // All visible desktop entries, sorted alphabetically by name.
+    readonly property var apps: {
+        const source = DesktopEntries.applications.values
+        const result = []
+
+        for (let i = 0; i < source.length; i++) {
+            const entry = source[i]
+
+            if (entry.noDisplay || entry.name.length === 0)
+                continue
+
+            result.push(entry)
+        }
+
+        result.sort(function(a, b) {
+            const an = a.name.toLowerCase()
+            const bn = b.name.toLowerCase()
+            return an < bn ? -1 : (an > bn ? 1 : 0)
+        })
+
+        return result
+    }
+
+    // Apps matching the current search text.
+    readonly property var filteredApps: {
+        const query = searchField.text.trim().toLowerCase()
+
+        if (query.length === 0)
+            return apps
+
+        return apps.filter(function(entry) {
+            return entry.name.toLowerCase().indexOf(query) !== -1
+        })
+    }
+
+    implicitWidth: 500
+    implicitHeight: 300
+    visible: false
+    focusable: true
+    color: Gruvboxd.bg0_s
+
+    function showLauncher() {
+        root.visible = true
+    }
+
+    function hideLauncher() {
+        root.visible = false
+    }
+
+    function toggleLauncher() {
+        if (root.visible)
+            root.hideLauncher()
+        else
+            root.showLauncher()
+    }
+
+    function moveSelection(delta) {
+        if (list.count === 0)
+            return
+
+        let next = list.currentIndex + delta
+
+        if (next < 0)
+            next = list.count - 1
+        else if (next >= list.count)
+            next = 0
+
+        list.currentIndex = next
+        list.positionViewAtIndex(next, ListView.Contain)
+    }
+
+    function launchCurrent() {
+        if (list.currentIndex < 0 || list.currentIndex >= list.count)
+            return
+
+        const entry = root.filteredApps[list.currentIndex]
+
+        if (!entry)
+            return
+
+        entry.execute()
+        root.hideLauncher()
+    }
+
+    onVisibleChanged: {
+        if (!visible)
+            return
+
+        searchField.text = ""
+        list.currentIndex = list.count > 0 ? 0 : -1
+        Qt.callLater(function() { searchField.forceActiveFocus() })
+    }
+
+    // Allow SUPER + Return to open/close the launcher through Quickshell IPC.
+    IpcHandler {
+        target: "launcher"
+
+        function toggle(): void { root.toggleLauncher() }
+        function open(): void { root.showLauncher() }
+        function close(): void { root.hideLauncher() }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        color: "transparent"
+        border.width: 2
+        border.color: Gruvboxd.orangeBright
+
+        Shortcut {
+            sequence: "Escape"
+            enabled: root.visible
+            onActivated: root.hideLauncher()
+        }
+
+        TextField {
+            id: searchField
+
+            anchors {
+                top: parent.top
+                left: parent.left
+                right: parent.right
+                margins: 10
+            }
+            height: 38
+
+            placeholderText: "Search apps..."
+            placeholderTextColor: Gruvboxd.gray
+            color: Gruvboxd.fg
+            font.family: root.fontfam
+            font.pixelSize: 15
+            selectByMouse: true
+
+            background: Rectangle {
+                color: Gruvboxd.bg0
+                border.width: 2
+                border.color: Gruvboxd.orangeBright
+            }
+
+            Keys.onUpPressed: root.moveSelection(-1)
+            Keys.onDownPressed: root.moveSelection(1)
+            Keys.onReturnPressed: root.launchCurrent()
+            Keys.onEnterPressed: root.launchCurrent()
+            Keys.onEscapePressed: root.hideLauncher()
+        }
+
+        ListView {
+            id: list
+
+            anchors {
+                top: searchField.bottom
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+                leftMargin: 10
+                rightMargin: 10
+                topMargin: 8
+                bottomMargin: 10
+            }
+
+            clip: true
+            spacing: 2
+            model: root.filteredApps
+            boundsBehavior: Flickable.StopAtBounds
+
+            onCountChanged: currentIndex = count > 0 ? 0 : -1
+
+            ScrollBar.vertical: ScrollBar {
+                id: scrollBar
+                policy: ScrollBar.AsNeeded
+
+                contentItem: Rectangle {
+                    implicitWidth: 4
+                    color: Gruvboxd.orangeBright
+                    opacity: scrollBar.pressed ? 1 : 0.6
+                }
+
+                background: Rectangle {
+                    color: "transparent"
+                }
+            }
+
+            delegate: Rectangle {
+                id: entryRow
+
+                required property var modelData
+                required property int index
+
+                width: list.width
+                height: 32
+                color: ListView.isCurrentItem ? Gruvboxd.bg2 : "transparent"
+
+                Text {
+                    anchors {
+                        left: parent.left
+                        leftMargin: 8
+                        verticalCenter: parent.verticalCenter
+                    }
+
+                    width: parent.width - 16
+                    text: entryRow.modelData.name
+                    color: Gruvboxd.fg
+                    font.family: root.fontfam
+                    font.pixelSize: 14
+                    elide: Text.ElideRight
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+
+                    onClicked: {
+                        list.currentIndex = entryRow.index
+                        root.launchCurrent()
+                    }
+                }
+            }
+        }
+    }
+}
