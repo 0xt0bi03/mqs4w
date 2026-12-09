@@ -49,7 +49,7 @@ PanelWindow {
     implicitHeight: 300
     visible: false
     focusable: true
-    color: Gruvboxd.bg0_s
+    color: Gruvboxd.bg
 
     function showLauncher() {
         root.visible = true
@@ -115,7 +115,7 @@ PanelWindow {
     Rectangle {
         anchors.fill: parent
         color: "transparent"
-        border.width: 2
+        border.width: 3
         border.color: Gruvboxd.orangeBright
 
         Shortcut {
@@ -144,7 +144,7 @@ PanelWindow {
 
             background: Rectangle {
                 color: Gruvboxd.bg0
-                border.width: 2
+                border.width: 0
                 border.color: Gruvboxd.orangeBright
             }
 

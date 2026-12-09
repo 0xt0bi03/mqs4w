@@ -209,6 +209,7 @@ Bar {
         }
 
         Pill {
+            id: powerPill
             icon: Power.powerbutton
 
             fontfam: topbar.fontfam
@@ -217,7 +218,26 @@ Bar {
             bordercolor: Gruvboxd.blueBright
             iconcolor: Gruvboxd.fg0
             textcolor: Gruvboxd.fg0
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Power.toggleMenu()
+            }
         }
+    }
+
+    // Keep the power dropdown aligned with the bar and its pill.
+    Binding {
+        target: Power
+        property: "menuWidth"
+        value: powerPill.width
+    }
+
+    Binding {
+        target: Power
+        property: "menuTopMargin"
+        value: topbar.implicitHeight
     }
 }
 

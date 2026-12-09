@@ -44,4 +44,6 @@ Singleton {
 
     // Power
     readonly property string power: "󰐥"         // md-power
+    readonly property string lock: "\uf033e"    // md-lock
+    readonly property string reboot: "\uf0709"  // md-restart
 }
