@@ -49,7 +49,7 @@ PanelWindow {
     implicitHeight: 300
     visible: false
     focusable: true
-    color: Gruvboxd.bg
+    color: Gruvboxd.bg0_h
 
     function showLauncher() {
         root.visible = true
@@ -136,14 +136,14 @@ PanelWindow {
             height: 38
 
             placeholderText: "Search apps..."
-            placeholderTextColor: Gruvboxd.gray
+            placeholderTextColor: Gruvboxd.bg2
             color: Gruvboxd.fg
             font.family: root.fontfam
             font.pixelSize: 15
             selectByMouse: true
 
             background: Rectangle {
-                color: Gruvboxd.bg0
+                color: Gruvboxd.bg0_h
                 border.width: 0
                 border.color: Gruvboxd.orangeBright
             }
