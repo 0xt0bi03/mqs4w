@@ -2,8 +2,10 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Pipewire
 import "../structure"
+import "../themes"
 
 Singleton {
     id: root
@@ -34,6 +36,15 @@ Singleton {
 
     // Volume step used by increaseVolume() / decreaseVolume(), in percentage points.
     property real volumeStep: 20
+
+    // Geometry of the slider popup. shell.qml binds these so the panel sits
+    // directly underneath the speaker pill.
+    property int menuTopMargin: 35
+    property int menuLeftMargin: 5
+
+    function openMenu() { Popups.open("speaker") }
+    function closeMenu() { Popups.close("speaker") }
+    function toggleMenu() { Popups.toggle("speaker") }
 
     // Pick a speaker icon.
     readonly property string icon: {
@@ -71,5 +82,31 @@ Singleton {
             return
 
         sink.audio.muted = !sink.audio.muted
+    }
+
+    // Floating vertical volume slider, aligned under the speaker pill.
+    SliderPopup {
+        id: menu
+
+        visible: Popups.current === "speaker"
+        extraWindow: Popups.barWindow
+        accentColor: Gruvboxd.yellowBright
+        value: root.percentage
+        from: 0
+        to: 100
+
+        menuTopMargin: root.menuTopMargin
+        menuLeftMargin: root.menuLeftMargin
+
+        onMoved: value => root.setVolume(value)
+        onDismissed: root.closeMenu()
+    }
+
+    IpcHandler {
+        target: "speaker"
+
+        function toggle(): void { root.toggleMenu() }
+        function open(): void { root.openMenu() }
+        function close(): void { root.closeMenu() }
     }
 }

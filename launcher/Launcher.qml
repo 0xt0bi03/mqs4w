@@ -1,7 +1,9 @@
 import QtQuick
 import QtQuick.Controls
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
+import "../services"
 import "../themes"
 
 // Floating application launcher / picker.
@@ -47,23 +49,20 @@ PanelWindow {
 
     implicitWidth: 500
     implicitHeight: 300
-    visible: false
+    visible: Popups.current === "launcher"
     focusable: true
     color: Gruvboxd.bg0_h
 
     function showLauncher() {
-        root.visible = true
+        Popups.open("launcher")
     }
 
     function hideLauncher() {
-        root.visible = false
+        Popups.close("launcher")
     }
 
     function toggleLauncher() {
-        if (root.visible)
-            root.hideLauncher()
-        else
-            root.showLauncher()
+        Popups.toggle("launcher")
     }
 
     function moveSelection(delta) {
@@ -101,6 +100,13 @@ PanelWindow {
         searchField.text = ""
         list.currentIndex = list.count > 0 ? 0 : -1
         Qt.callLater(function() { searchField.forceActiveFocus() })
+    }
+
+    // Close when the user clicks anywhere outside the launcher or the bar.
+    HyprlandFocusGrab {
+        windows: Popups.barWindow ? [root, Popups.barWindow] : [root]
+        active: root.visible
+        onCleared: root.hideLauncher()
     }
 
     // Allow SUPER + Return to open/close the launcher through Quickshell IPC.

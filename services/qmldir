@@ -4,6 +4,7 @@ singleton Battery 1.0 Battery.qml
 singleton Brightness 1.0 Brightness.qml
 singleton Clock 1.0 Clock.qml
 singleton Datenday 1.0 Datenday.qml
+singleton Popups 1.0 Popups.qml
 singleton Power 1.0 Power.qml
 singleton Ram 1.0 Ram.qml
 singleton Speaker 1.0 Speaker.qml

@@ -20,6 +20,13 @@ Bar {
         screen: topbar.screen
     }
 
+    // Clicking empty bar space counts as an outside click too. Pills sit above
+    // this and handle their own clicks.
+    MouseArea {
+        anchors.fill: parent
+        onClicked: Popups.closeAll()
+    }
+
     // left row
     Rows {
         align: "left"
@@ -28,11 +35,11 @@ Bar {
         Pill {
             id: launcherPill
             icon: Icons.arch
+            clickable: true
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            color: Gruvboxd.bg0_s
             bordercolor: Gruvboxd.blueBright
             iconcolor: Gruvboxd.fg
             textcolor: Gruvboxd.fg
@@ -128,7 +135,7 @@ Bar {
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
 
-            color: Gruvboxd.bg
+            basecolor: Gruvboxd.bg
             textcolor: Gruvboxd.fg0
             iconcolor: Gruvboxd.aquaBright
             bordercolor: Gruvboxd.aquaBright
@@ -137,12 +144,15 @@ Bar {
 
     // right row
     Rows {
+        id: rightRow
         align: "right"
 
         Pill {
+            id: wifiPill
             icon: Wifi.icon
             label: Wifi.speed
             visible: Wifi.available
+            clickable: true
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
@@ -150,6 +160,12 @@ Bar {
             bordercolor: Gruvboxd.purpleBright
             iconcolor: Gruvboxd.purpleBright
             textcolor: Gruvboxd.fg0
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Wifi.toggleMenu()
+            }
         }
 
 
@@ -170,9 +186,11 @@ Bar {
         }
 
         Pill {
+            id: brightnessPill
             icon: Brightness.icon
             label: Brightness.percentage + "%"
             visible: Brightness.available
+            clickable: true
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
@@ -180,12 +198,20 @@ Bar {
             bordercolor: Gruvboxd.orangeBright
             iconcolor: Gruvboxd.orangeBright
             textcolor: Gruvboxd.fg0
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Brightness.toggleMenu()
+            }
         }
 
         Pill {
-            icon: Battery.icon
-            label: Battery.percentage + "%"
-            visible: Battery.available
+            id: speakerPill
+            icon: Speaker.icon
+            label: Speaker.percentage + "%"
+            visible: Speaker.available
+            clickable: true
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
@@ -193,12 +219,17 @@ Bar {
             bordercolor: Gruvboxd.yellowBright
             iconcolor: Gruvboxd.yellowBright
             textcolor: Gruvboxd.fg0
-        }
 
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Speaker.toggleMenu()
+            }
+        }
         Pill {
-            icon: Speaker.icon
-            label: Speaker.percentage + "%"
-            visible: Speaker.available
+            icon: Battery.icon
+            label: Battery.percentage + "%"
+            visible: Battery.available
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
@@ -208,9 +239,11 @@ Bar {
             textcolor: Gruvboxd.fg0
         }
 
+
         Pill {
             id: powerPill
             icon: Power.powerbutton
+            clickable: true
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
@@ -239,6 +272,54 @@ Bar {
         property: "menuTopMargin"
         value: topbar.implicitHeight
     }
+
+    // Keep the wifi dropdown's right edge aligned with its pill.
+    Binding {
+        target: Wifi
+        property: "menuLeftMargin"
+        value: Math.max(5, Math.min(
+            rightRow.x + wifiPill.x + wifiPill.width - 200,
+            topbar.screen.width - 200 - 5))
+    }
+
+    Binding {
+        target: Wifi
+        property: "menuTopMargin"
+        value: topbar.implicitHeight
+    }
+
+    // Centre the brightness and speaker sliders under their pills.
+    Binding {
+        target: Brightness
+        property: "menuLeftMargin"
+        value: Math.max(5, Math.min(
+            rightRow.x + brightnessPill.x + brightnessPill.width / 2 - 25,
+            topbar.screen.width - 50 - 5))
+    }
+
+    Binding {
+        target: Brightness
+        property: "menuTopMargin"
+        value: topbar.implicitHeight
+    }
+
+    Binding {
+        target: Speaker
+        property: "menuLeftMargin"
+        value: Math.max(5, Math.min(
+            rightRow.x + speakerPill.x + speakerPill.width / 2 - 25,
+            topbar.screen.width - 50 - 5))
+    }
+
+    Binding {
+        target: Speaker
+        property: "menuTopMargin"
+        value: topbar.implicitHeight
+    }
+
+    // Popups whitelist the bar window in their focus grab so clicking another
+    // pill is seen by that pill instead of counting as an outside click.
+    Component.onCompleted: Popups.barWindow = topbar
 }
 
 

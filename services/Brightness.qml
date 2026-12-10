@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../structure"
+import "../themes"
 
 Singleton {
     id: root
@@ -20,6 +21,18 @@ Singleton {
 
     // Step used by increase() / decrease(), in percentage points.
     property int step: 5
+
+    // Geometry of the slider popup. shell.qml binds these so the panel sits
+    // directly underneath the brightness pill.
+    property int menuTopMargin: 35
+    property int menuLeftMargin: 5
+
+    // Latest value requested while a brightnessctl write is in flight.
+    property int pendingBrightness: -1
+
+    function openMenu() { Popups.open("brightness") }
+    function closeMenu() { Popups.close("brightness") }
+    function toggleMenu() { Popups.toggle("brightness") }
 
     // Read brightness. `brightnessctl -m` prints: device,class,current,percent%,max
     Process {
@@ -48,11 +61,28 @@ Singleton {
         id: writer
 
         onExited: (exitCode, exitStatus) => {
-            if (exitCode === 0)
-                reader.running = true
-            else
+            if (exitCode !== 0) {
                 console.warn("Brightness: failed to set brightness, exit code", exitCode)
+                root.pendingBrightness = -1
+                return
+            }
+
+            // A slider drag may have queued a newer value while this write was
+            // running. Apply the newest one instead of dropping it.
+            if (root.pendingBrightness >= 0) {
+                const next = root.pendingBrightness
+                root.pendingBrightness = -1
+                root.applyBrightness(next)
+                return
+            }
+
+            reader.running = true
         }
+    }
+
+    function applyBrightness(level) {
+        writer.command = ["brightnessctl", "set", level + "%"]
+        writer.running = true
     }
 
     // Set brightness to an absolute percentage (clamped to 1-100 so the
@@ -60,20 +90,49 @@ Singleton {
     function setBrightness(value) {
         const level = Math.max(1, Math.min(100, Math.round(value)))
 
-        if (writer.running)
-            return
-
-        writer.command = ["brightnessctl", "set", level + "%"]
+        // Keep the slider responsive even when a write is already running.
         root.percentage = level
-        writer.running = true
+
+        if (writer.running) {
+            root.pendingBrightness = level
+            return
+        }
+
+        applyBrightness(level)
     }
 
     function increase() {
-        setBrightness(percentage + (step/100))
+        setBrightness(percentage + step)
     }
 
     function decrease() {
-        setBrightness(percentage - (step/100))
+        setBrightness(percentage - step)
+    }
+
+    // Floating vertical brightness slider, aligned under the brightness pill.
+    SliderPopup {
+        id: menu
+
+        visible: Popups.current === "brightness"
+        extraWindow: Popups.barWindow
+        accentColor: Gruvboxd.orangeBright
+        value: root.percentage
+        from: 1
+        to: 100
+
+        menuTopMargin: root.menuTopMargin
+        menuLeftMargin: root.menuLeftMargin
+
+        onMoved: value => root.setBrightness(value)
+        onDismissed: root.closeMenu()
+    }
+
+    IpcHandler {
+        target: "brightness"
+
+        function toggle(): void { root.toggleMenu() }
+        function open(): void { root.openMenu() }
+        function close(): void { root.closeMenu() }
     }
 
     // Initial read.

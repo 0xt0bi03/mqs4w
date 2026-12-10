@@ -18,6 +18,12 @@ Singleton {
 
     // System status
     readonly property string wifi: "󰖩"         // md-wifi
+    readonly property string wifiStrength1: "󰤟"  // md-wifi_strength_1
+    readonly property string wifiStrength2: "󰤢"  // md-wifi_strength_2
+    readonly property string wifiStrength3: "󰤥"  // md-wifi_strength_3
+    readonly property string wifiStrength4: "󰤨"  // md-wifi_strength_4
+    readonly property string wifiStrengthOff: "󰤭" // md-wifi_strength_off
+    readonly property string refresh: "\uf021`"        // md-refresh
     readonly property string disk: "󰋊"         // md-harddisk
     readonly property string memory: ""       // fa-memory
     readonly property string brightness: "󰃠"   // md-brightness_7

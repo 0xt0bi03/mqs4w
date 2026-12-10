@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import "../structure"
 import "../themes"
@@ -32,18 +33,15 @@ Singleton {
     readonly property int menuPadding: 4
 
     function openMenu() {
-        menu.visible = true
+        Popups.open("power")
     }
 
     function closeMenu() {
-        menu.visible = false
+        Popups.close("power")
     }
 
     function toggleMenu() {
-        if (menu.visible)
-            closeMenu()
-        else
-            openMenu()
+        Popups.toggle("power")
     }
 
     function moveSelection(delta) {
@@ -88,7 +86,7 @@ Singleton {
     PanelWindow {
         id: menu
 
-        visible: false
+        visible: Popups.current === "power"
         focusable: true
         color: "transparent"
         exclusionMode: ExclusionMode.Ignore
@@ -106,6 +104,13 @@ Singleton {
         margins {
             top: root.menuTopMargin
             right: root.menuRightMargin
+        }
+
+        // Close when the user clicks anywhere outside the menu or the bar.
+        HyprlandFocusGrab {
+            windows: Popups.barWindow ? [menu, Popups.barWindow] : [menu]
+            active: menu.visible
+            onCleared: root.closeMenu()
         }
 
         onVisibleChanged: {
