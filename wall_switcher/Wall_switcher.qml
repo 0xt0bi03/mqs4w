@@ -5,6 +5,7 @@ import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import "../services"
 import "../structure"
 import "../themes"
 
@@ -62,7 +63,7 @@ Singleton {
         // A Qt FolderDialog cannot be parented to a Quickshell panel window,
         // so a small GTK helper provides the native directory chooser.
         folderPicker.command = [
-            "python3", Quickshell.shellPath("services/folder_picker.py")
+            "python3", Quickshell.shellPath("wall_switcher/folder_picker.py")
         ]
 
         if (wallpaperDir !== "")
@@ -304,7 +305,7 @@ Singleton {
                 height: pathField.height
 
                 color: searchHover.hovered ? Gruvboxd.greenBright : Gruvboxd.bg0_s
-                border.width: 2
+                border.width: 3
                 border.color: Gruvboxd.greenBright
 
                 HoverHandler {
@@ -383,7 +384,7 @@ Singleton {
                         anchors.margins: 4
 
                         color: Gruvboxd.bg0_s
-                        border.width: (GridView.isCurrentItem || cellHover.hovered) ? 3 : 2
+                        border.width: (GridView.isCurrentItem || cellHover.hovered) ? 3 : 0
                         border.color: Gruvboxd.greenBright
 
                         Image {

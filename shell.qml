@@ -4,6 +4,7 @@ import "launcher"
 import "services"
 import "structure"
 import "themes"
+import "wall_switcher"
 
 // Clock, Datenday, Battery, Brightness, Speaker, Wifi, Workspaces and Power are
 // singletons, so their state is read directly instead of instantiating them here.

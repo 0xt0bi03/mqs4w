@@ -1,0 +1,3 @@
+module wall_switcher
+
+singleton Wall_switcher 1.0 Wall_switcher.qml
