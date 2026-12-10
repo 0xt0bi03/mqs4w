@@ -112,7 +112,7 @@ Bar {
                 visible: Workspaces.activeVisible
                 color: "transparent"
                 border.width: 2
-                border.color: Gruvboxd.redBright
+                border.color: Gruvboxd.orangeBright
 
                 Behavior on x {
                     NumberAnimation {

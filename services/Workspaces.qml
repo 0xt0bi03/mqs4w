@@ -42,7 +42,7 @@ Singleton {
     // Colour of a counter entry, taken from themes/Gruvboxd.qml.
     function colorFor(id) {
         if (isActive(id))
-            return Gruvboxd.redBright
+            return Gruvboxd.greenBright
 
         if (hasWindows(id))
             return Gruvboxd.fg0
