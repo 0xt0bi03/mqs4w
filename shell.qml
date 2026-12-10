@@ -66,7 +66,7 @@ Bar {
 
             color: Gruvboxd.bg
             border.width: 3
-            border.color: Gruvboxd.greenBright
+            border.color: Gruvboxd.aqua
 
             Row {
                 id: workspaceRow

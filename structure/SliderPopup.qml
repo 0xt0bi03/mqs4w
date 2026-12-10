@@ -133,7 +133,7 @@ PanelWindow {
             width: root.trackWidth
             height: root.trackHeight
             color: "transparent"
-            border.width: 1
+            border.width: 2
             border.color: root.accentColor
         }
 
