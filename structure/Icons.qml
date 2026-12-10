@@ -16,6 +16,9 @@ Singleton {
     // Launcher
     readonly property string arch: "\uf303"    // nf-linux-archlinux
 
+    // Wallpaper picker
+    readonly property string search: "\uf002"   // fa-search
+
     // System status
     readonly property string wifi: "󰖩"         // md-wifi
     readonly property string wifiStrength1: "󰤟"  // md-wifi_strength_1

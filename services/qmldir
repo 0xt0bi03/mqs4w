@@ -8,5 +8,6 @@ singleton Popups 1.0 Popups.qml
 singleton Power 1.0 Power.qml
 singleton Ram 1.0 Ram.qml
 singleton Speaker 1.0 Speaker.qml
+singleton Wall_switcher 1.0 Wall_switcher.qml
 singleton Wifi 1.0 Wifi.qml
 singleton Workspaces 1.0 Workspaces.qml
