@@ -22,9 +22,20 @@ hl.bind(
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 5,
+        gaps_out = 8,
 
-        border_size = 0
+        border_size = 2,
+
+        col = {
+            active_border   = { 
+                colors = {
+                    "#b8bb26", 
+                    "#98971a"
+                }, 
+                angle = 45 
+            },
+            inactive_border = "#b8bb26",
+        }
     },
 
     decoration = {
@@ -41,16 +52,72 @@ hl.config({
             render_power = 3,
             color        = 0xee1a1a1a,
         },
-
         blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 2,
-            vibrancy  = 0.1696,
-        },
+            enabled = true,
+
+            -- Blur strength
+            size = 6,
+            passes = 3,
+
+            -- Rendering optimizations
+            new_optimizations = true,
+            ignore_opacity = true,
+            xray = false,
+
+            -- Visual tuning
+            noise = 0.02,
+            contrast = 0.90,
+            brightness = 0.80,
+
+            -- Color enhancement
+            vibrancy = 0.20,
+            vibrancy_darkness = 0.35,
+
+            -- Additional effects
+            special = false,
+            popups = true,
+
+            -- Blur algorithm
+            variant = "kawase",
+        }
     },
 
     animations = {
         enabled = false,
     },
 })
+
+
+hl.config({
+    decoration = {
+        blur = {
+            enabled = true,
+
+            -- Blur strength
+            size = 6,
+            passes = 3,
+
+            -- Rendering optimizations
+            new_optimizations = true,
+            ignore_opacity = true,
+            xray = false,
+
+            -- Visual tuning
+            noise = 0.02,
+            contrast = 0.90,
+            brightness = 0.80,
+
+            -- Color enhancement
+            vibrancy = 0.20,
+            vibrancy_darkness = 0.35,
+
+            -- Additional effects
+            special = false,
+            popups = true,
+
+            -- Blur algorithm
+            variant = "kawase",
+        },
+    },
+})
+
