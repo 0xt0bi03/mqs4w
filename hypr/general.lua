@@ -1,23 +1,3 @@
--- Quickshell keybinds.
--- This file is included from ~/.config/hypr/hyprland.lua.
-
--- Application launcher.
-hl.bind(
-    "SUPER + Return",
-    hl.dsp.exec_cmd("qs ipc -p /home/tharunn/Projects/mqs4w call launcher toggle")
-)
-
--- Power dropdown.
-hl.bind(
-    "SUPER + Escape",
-    hl.dsp.exec_cmd("qs ipc -p /home/tharunn/Projects/mqs4w call power toggle")
-)
-
--- Wallpaper picker.
-hl.bind(
-    "SUPER + comma",
-    hl.dsp.exec_cmd("qs ipc -p /home/tharunn/Projects/mqs4w call wall_switcher toggle")
-)
 
 hl.config({
     general = {
@@ -82,42 +62,5 @@ hl.config({
         }
     },
 
-    animations = {
-        enabled = false,
-    },
+
 })
-
-
-hl.config({
-    decoration = {
-        blur = {
-            enabled = true,
-
-            -- Blur strength
-            size = 6,
-            passes = 3,
-
-            -- Rendering optimizations
-            new_optimizations = true,
-            ignore_opacity = true,
-            xray = false,
-
-            -- Visual tuning
-            noise = 0.02,
-            contrast = 0.90,
-            brightness = 0.80,
-
-            -- Color enhancement
-            vibrancy = 0.20,
-            vibrancy_darkness = 0.35,
-
-            -- Additional effects
-            special = false,
-            popups = true,
-
-            -- Blur algorithm
-            variant = "kawase",
-        },
-    },
-})
-
