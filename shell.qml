@@ -78,6 +78,28 @@ Bar {
             border.width: 3
             border.color: Gruvboxd.aqua
 
+            // Border box that slides to whichever workspace is focused.
+            // Declared before the numbers so it never sits over their clicks.
+            Rectangle {
+                x: workspaceRow.x
+                    + Workspaces.activeIndex * (workspaceCounter.cellWidth + workspaceCounter.cellSpacing)
+                y: workspaceRow.y
+                width: workspaceCounter.cellWidth
+                height: workspaceCounter.cellHeight
+
+                visible: Workspaces.activeVisible
+                color: "transparent"
+                border.width: 2
+                border.color: Gruvboxd.orangeBright
+
+                Behavior on x {
+                    NumberAnimation {
+                        duration: 140
+                        easing.type: Easing.OutCubic
+                    }
+                }
+            }
+
             Row {
                 id: workspaceRow
                 anchors.centerIn: parent
@@ -107,27 +129,6 @@ Bar {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: Workspaces.activate(modelData)
                         }
-                    }
-                }
-            }
-
-            // Border box that slides to whichever workspace is focused.
-            Rectangle {
-                x: workspaceRow.x
-                    + Workspaces.activeIndex * (workspaceCounter.cellWidth + workspaceCounter.cellSpacing)
-                y: workspaceRow.y
-                width: workspaceCounter.cellWidth
-                height: workspaceCounter.cellHeight
-
-                visible: Workspaces.activeVisible
-                color: "transparent"
-                border.width: 2
-                border.color: Gruvboxd.orangeBright
-
-                Behavior on x {
-                    NumberAnimation {
-                        duration: 140
-                        easing.type: Easing.OutCubic
                     }
                 }
             }

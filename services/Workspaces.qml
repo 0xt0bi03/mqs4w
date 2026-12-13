@@ -64,6 +64,6 @@ Singleton {
 
     // Switch to a workspace, even before it exists.
     function activate(id) {
-        Hyprland.dispatch("workspace " + id)
+        Hyprland.dispatch("hl.dsp.focus({ workspace = " + id + " })")
     }
 }
