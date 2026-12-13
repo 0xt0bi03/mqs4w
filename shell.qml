@@ -232,9 +232,11 @@ Bar {
             }
         }
         Pill {
+            id: batteryPill
             icon: Battery.icon
             label: Battery.percentage + "%"
             visible: Battery.available
+            clickable: true
 
             fontfam: topbar.fontfam
             implicitHeight: topbar.implicitHeight - 2
@@ -242,6 +244,12 @@ Bar {
             bordercolor: Gruvboxd.greenBright
             iconcolor: Gruvboxd.greenBright
             textcolor: Gruvboxd.fg0
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Power.toggleProfileMenu()
+            }
         }
 
 
@@ -276,6 +284,26 @@ Bar {
         target: Power
         property: "menuTopMargin"
         value: topbar.implicitHeight
+    }
+
+    // Keep the battery profile dropdown aligned with the battery pill.
+    Binding {
+        target: Power
+        property: "profileMenuWidth"
+        value: batteryPill.width
+    }
+
+    Binding {
+        target: Power
+        property: "profileMenuTopMargin"
+        value: topbar.implicitHeight
+    }
+
+    Binding {
+        target: Power
+        property: "profileMenuRightMargin"
+        value: Math.max(5, topbar.screen.width
+            - (rightRow.x + batteryPill.x + batteryPill.width))
     }
 
     // Keep the wifi dropdown's right edge aligned with its pill.

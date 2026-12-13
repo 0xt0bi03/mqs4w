@@ -55,4 +55,9 @@ Singleton {
     readonly property string power: "󰐥"         // md-power
     readonly property string lock: "󰌾"    // md-lock
     readonly property string reboot: ""  // md-restart
+
+    // Power profiles
+    readonly property string batterySaver: "󰌪"  // power-saver profile
+    readonly property string balanced: ""      // balanced profile
+    readonly property string performance: ""   // performance profile
 }

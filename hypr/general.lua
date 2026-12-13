@@ -14,7 +14,7 @@ hl.config({
                 }, 
                 angle = 45 
             },
-            inactive_border = "#b8bb26",
+            inactive_border = "#282828",
         }
     },
 

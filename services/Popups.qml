@@ -9,7 +9,8 @@ import Quickshell
 Singleton {
     id: root
 
-    // "", "launcher", "power", "wifi", "brightness", "speaker" or "wall_switcher".
+    // "", "launcher", "power", "battery", "wifi", "brightness", "speaker" or
+    // "wall_switcher".
     property string current: ""
 
     // The main bar window. Focus grabs whitelist it so clicking a pill is
