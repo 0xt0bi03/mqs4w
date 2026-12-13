@@ -1,11 +1,13 @@
 import QtQuick
 
-// Five-row block font clock in the same shaded style as ascii.txt.
+// Six-row ASCII clock in the shaded box-drawing style of
+// /home/tharunn/ascii.txt (figlet "ANSI Shadow"). Each glyph is padded to a
+// fixed cell width so the line never jitters as the digits change.
 Column {
     id: root
 
     property string fontfam: "Iosevka Nerd Font"
-    property int pixelSize: 18
+    property int pixelSize: 14
     property color color: "#fbf1c7"
 
     // Updated once per second; every text binding below depends on it.
@@ -24,22 +26,38 @@ Column {
             + ":" + root.pad(date.getSeconds()) + " " + suffix
     }
 
+    // Cells are padded on the right to a common advance so "1" and "0" occupy
+    // the same width. Digit cells are 9 columns, ":" is 3, a space is 4, and
+    // "A"/"P"/"M" are 9/9/11 columns respectively.
     readonly property var glyphs: ({
-        "0": ["▄▀▀▀▄", "▓ ▐▌▓", "▒▐▌ ▒", "░   ░", " ▀▀▀ "],
-        "1": ["   ▄█", "  ██ ", "   █ ", "   █ ", "  ▀▀▀"],
-        "2": ["▄▀▀▀▄", "   ▄▀", " ▄▀  ", "░    ", "▀▀▀▀▀"],
-        "3": ["▄▀▀▀▄", "    ▓", "  ▀▀▄", "    ░", " ▀▀▀ "],
-        "4": ["   ▄█", " ▄▀ ▓", "▀▀▀▀█", "    ░", "    ▀"],
-        "5": ["█▀▀▀▀", "▓    ", "▒▀▀▀▄", "░   █", " ▀▀▀ "],
-        "6": ["▄▀▀▀▄", "▓    ", "▒▀▀▀▄", "░   █", " ▀▀▀ "],
-        "7": ["█▀▀▀█", "    █", "   ▄▀", "  ▄▀ ", "  ▀  "],
-        "8": ["▄▀▀▀▄", "▓   ▓", "▒▀▀▀▒", "░   ░", " ▀▀▀ "],
-        "9": ["▄▀▀▀▄", "▓   █", "▒▀▀▀█", "    ░", " ▀▀▀ "],
-        ":": ["  ", "▀▀", "▄▄", "  ", "  "],
-        " ": ["  ", "  ", "  ", "  ", "  "],
-        "A": ["▄▀▀▀▄", "▓   █", "▒▀▀▀█", "░   █", "▀   ▀"],
-        "P": ["█▀▀▀▄", "▓   █", "▒▀▀▀ ", "░    ", "▀    "],
-        "M": ["█▄ ▄█", "▓ ▀ ▓", "▒   ▒", "░   ░", "▀   ▀"]
+        "0": [" ██████╗ ", "██╔═████╗", "██║██╔██║", "████╔╝██║",
+              "╚██████╔╝", " ╚═════╝ "],
+        "1": [" ██╗     ", "███║     ", "╚██║     ", " ██║     ",
+              " ██║     ", " ╚═╝     "],
+        "2": ["██████╗  ", "╚════██╗ ", " █████╔╝ ", "██╔═══╝  ",
+              "███████╗ ", "╚══════╝ "],
+        "3": ["██████╗  ", "╚════██╗ ", " █████╔╝ ", " ╚═══██╗ ",
+              "██████╔╝ ", "╚═════╝  "],
+        "4": ["██╗  ██╗ ", "██║  ██║ ", "███████║ ", "╚════██║ ",
+              "     ██║ ", "     ╚═╝ "],
+        "5": ["███████╗ ", "██╔════╝ ", "███████╗ ", "╚════██║ ",
+              "███████║ ", "╚══════╝ "],
+        "6": [" ██████╗ ", "██╔════╝ ", "███████╗ ", "██╔═══██╗",
+              "╚██████╔╝", " ╚═════╝ "],
+        "7": ["███████╗ ", "╚════██║ ", "    ██╔╝ ", "   ██╔╝  ",
+              "   ██║   ", "   ╚═╝   "],
+        "8": [" █████╗  ", "██╔══██╗ ", "╚█████╔╝ ", "██╔══██╗ ",
+              "╚█████╔╝ ", " ╚════╝  "],
+        "9": [" █████╗  ", "██╔══██╗ ", "╚██████║ ", " ╚═══██║ ",
+              " █████╔╝ ", " ╚════╝  "],
+        ":": ["   ", "██╗", "╚═╝", "██╗", "╚═╝", "   "],
+        " ": ["    ", "    ", "    ", "    ", "    ", "    "],
+        "A": [" █████╗  ", "██╔══██╗ ", "███████║ ", "██╔══██║ ",
+              "██║  ██║ ", "╚═╝  ╚═╝ "],
+        "P": ["██████╗  ", "██╔══██╗ ", "██████╔╝ ", "██╔═══╝  ",
+              "██║      ", "╚═╝      "],
+        "M": ["███╗   ███╗", "████╗ ████║", "██╔████╔██║",
+              "██║╚██╔╝██║", "██║ ╚═╝ ██║", "╚═╝     ╚═╝"]
     })
 
     width: childrenRect.width
@@ -55,10 +73,6 @@ Column {
 
         for (let i = 0; i < root.stamp.length; i++) {
             const glyph = root.glyphs[root.stamp[i]] || root.glyphs[" "]
-
-            if (i > 0)
-                line += " "
-
             line += glyph[row]
         }
 
@@ -74,7 +88,7 @@ Column {
     }
 
     Repeater {
-        model: 5
+        model: 6
 
         delegate: Text {
             required property int index

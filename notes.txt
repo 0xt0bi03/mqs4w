@@ -18,14 +18,6 @@ things to add in install script:
     b. fastfetch
         - setting ff conf
     c. vscode
+        - gruvbox theme installed
     d. neovim
         - lazyvim
-
-
-
-
-▄▀▀▀▄ ▄▀▀▀▄       ▄█  █▀▀▀▀    ▄▀▀▀▄ ▄▀▀▀▄      █▀▀▀▄ █▄ ▄█
-▓ ▐▌▓     ▓ ▀▀  ▄▀ ▓  ▓▄▄▄  ▀▀    ▄▀     ▓      ▓   █ ▓ ▀ ▓
-▒▐▌ ▒   ▀▀▄ ▄▄ ▀▀▀▀▒▀     ▒ ▄▄  ▄▀     ▀▀▄      ▒ ▀▀  ▒   ▒
-░   ░ ▄   ░        ░  ▄   ░    ░     ▄   ░      ░     ░   ░
- ▀▀▀   ▀▀▀         ▀   ▀▀▀     ▀▀▀▀▀  ▀▀▀       ▀     ▀   ▀

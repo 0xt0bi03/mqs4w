@@ -17,7 +17,11 @@ Singleton {
     id: root
 
     property string fontfam: "Iosevka Nerd Font"
-    property int clockSize: 18
+
+    // The clock art is 84 half-width cells wide; pick an even size so each
+    // cell lands on a whole pixel and the thin shadow lines stay crisp.
+    readonly property int clockSize:
+        Math.max(8, Math.floor((columnWidth - 40) / 84) * 2)
 
     // Lock state. `windowVisible` outlives `locked` so the fade-out can finish.
     property bool locked: false
@@ -47,6 +51,10 @@ Singleton {
     readonly property var passwordIcons: [
         "\uf0c8", "\uf111", "\ueb71", "\uf005", "\ue24f"
     ]
+
+    // Width of one password glyph plus a small gap. The Nerd Font icons are
+    // one em wide, so this keeps the row centred without a binding loop.
+    readonly property int iconAdvance: 21
 
     readonly property int columnWidth:
         Math.min(660, Math.max(420, overlay.width - 100))
@@ -155,7 +163,7 @@ Singleton {
 
     Timer {
         id: authTimeout
-        interval: 6000
+        interval: 10000
         onTriggered: {
             if (!root.authenticating)
                 return
@@ -336,77 +344,132 @@ Singleton {
                     height: 34
                 }
 
-                Rectangle {
-                    id: passwordPanel
-
+                Item {
                     width: root.columnWidth
-                    height: 64
-                    color: Gruvboxd.bg0_s
-                    border.width: 3
-                    border.color: Gruvboxd.fg0
+                    height: 40
 
-                    Row {
-                        id: passwordIconsRow
+                    Rectangle {
+                        id: passwordPanel
 
                         anchors.centerIn: parent
-                        spacing: 14
+                        width: 200
+                        height: 40
+                        color: Gruvboxd.bg0_s
+                        border.width: 3
+                        border.color: Gruvboxd.fg0
+                        clip: true
 
-                        Repeater {
-                            model: passInput.text.length
+                        Row {
+                            id: passwordIconsRow
 
-                            delegate: Text {
-                                required property int index
+                            anchors.centerIn: parent
+                            spacing: 0
 
-                                text: root.passwordIcons[
-                                    index % root.passwordIcons.length]
-                                color: Gruvboxd.fg0
-                                font.family: root.fontfam
-                                font.pixelSize: 20
-                                font.bold: true
+                            // A fixed pool keeps existing glyphs alive so only
+                            // the newly typed character plays the pop animation.
+                            Repeater {
+                                model: 32
+
+                                delegate: Text {
+                                    id: icon
+
+                                    required property int index
+
+                                    readonly property bool active:
+                                        index < passInput.text.length
+
+                                    text: root.passwordIcons[
+                                        index % root.passwordIcons.length]
+                                    visible: active
+                                    width: active ? root.iconAdvance : 0
+                                    height: 34
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                    color: Gruvboxd.fg0
+                                    font.family: root.fontfam
+                                    font.pixelSize: 14
+                                    font.bold: true
+                                    transformOrigin: Item.Center
+                                    scale: 0
+                                    opacity: 0
+
+                                    onActiveChanged: {
+                                        if (!active)
+                                            return
+
+                                        scale = 0
+                                        opacity = 0
+                                        popAnimation.restart()
+                                    }
+
+                                    SequentialAnimation {
+                                        id: popAnimation
+
+                                        ParallelAnimation {
+                                            NumberAnimation {
+                                                target: icon
+                                                property: "scale"
+                                                from: 0.25
+                                                to: 1.0
+                                                duration: 200
+                                                easing.type: Easing.OutBack
+                                                easing.overshoot: 2.4
+                                            }
+
+                                            NumberAnimation {
+                                                target: icon
+                                                property: "opacity"
+                                                from: 0.0
+                                                to: 1.0
+                                                duration: 120
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
-                    }
 
-                    Text {
-                        anchors.centerIn: parent
-                        visible: passInput.text.length === 0
-                        text: "|"
-                        color: Gruvboxd.fg0
-                        font.family: root.fontfam
-                        font.pixelSize: 22
-                        font.bold: true
+                        Text {
+                            anchors.centerIn: parent
+                            visible: passInput.text.length === 0
+                            text: "|"
+                            color: Gruvboxd.fg0
+                            font.family: root.fontfam
+                            font.pixelSize: 16
+                            font.bold: true
 
-                        SequentialAnimation on opacity {
-                            loops: Animation.Infinite
-                            NumberAnimation {
-                                to: 0.15
-                                duration: 550
-                                easing.type: Easing.InOutQuad
-                            }
-                            NumberAnimation {
-                                to: 1.0
-                                duration: 550
-                                easing.type: Easing.InOutQuad
+                            SequentialAnimation on opacity {
+                                loops: Animation.Infinite
+                                NumberAnimation {
+                                    to: 0.15
+                                    duration: 550
+                                    easing.type: Easing.InOutQuad
+                                }
+                                NumberAnimation {
+                                    to: 1.0
+                                    duration: 550
+                                    easing.type: Easing.InOutQuad
+                                }
                             }
                         }
-                    }
 
-                    TextInput {
-                        id: passInput
+                        TextInput {
+                            id: passInput
 
-                        anchors.fill: parent
-                        opacity: 0
-                        echoMode: TextInput.NoEcho
-                        readOnly: root.authenticating
-                        selectByMouse: false
-                        cursorVisible: false
-                        inputMethodHints:
-                            Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                            anchors.fill: parent
+                            opacity: 0
+                            echoMode: TextInput.NoEcho
+                            readOnly: root.authenticating
+                            selectByMouse: false
+                            cursorVisible: false
+                            inputMethodHints:
+                                Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
 
-                        onAccepted: root.submit()
-                        onTextChanged: {
-                            if (!root.authenticating)
-                                root.errorText = ""
+                            onAccepted: root.submit()
+                            onTextChanged: {
+                                if (!root.authenticating)
+                                    root.errorText = ""
+                            }
                         }
                     }
                 }

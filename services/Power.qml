@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import "../lockscreen"
 import "../structure"
 import "../themes"
 
@@ -135,15 +136,16 @@ Singleton {
     }
 
     function activateSelection() {
-        if (selectedIndex === 1) {
+        if (selectedIndex === 0) {
+            closeMenu()
+            Lockscreen.lock()
+        } else if (selectedIndex === 1) {
             poweroff()
             closeMenu()
         } else if (selectedIndex === 2) {
             reboot()
             closeMenu()
         }
-
-        // Lock is a placeholder for now and intentionally does nothing.
     }
 
     // Actions. These only run when called, never on startup.
