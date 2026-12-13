@@ -278,7 +278,8 @@ Bar {
         }
     }
 
-    // Keep the power dropdown aligned with the bar and its pill.
+    // Every popup sits directly below its pill. Left edges line up, and the
+    // popups that belong to a pill stretch to that pill's width.
     Binding {
         target: Power
         property: "menuWidth"
@@ -289,6 +290,12 @@ Bar {
         target: Power
         property: "menuTopMargin"
         value: topbar.implicitHeight
+    }
+
+    Binding {
+        target: Power
+        property: "menuLeftMargin"
+        value: rightRow.x + powerPill.x
     }
 
     // Keep the battery profile dropdown aligned with the battery pill.
@@ -306,18 +313,17 @@ Bar {
 
     Binding {
         target: Power
-        property: "profileMenuRightMargin"
-        value: Math.max(5, topbar.screen.width
-            - (rightRow.x + batteryPill.x + batteryPill.width))
+        property: "profileMenuLeftMargin"
+        value: rightRow.x + batteryPill.x
     }
 
-    // Keep the wifi dropdown's right edge aligned with its pill.
+    // Wifi dropdown directly below its pill, anchored to the right corner.
     Binding {
         target: Wifi
         property: "menuLeftMargin"
-        value: Math.max(5, Math.min(
+        value: Math.max(0, Math.min(
             rightRow.x + wifiPill.x + wifiPill.width - 200,
-            topbar.screen.width - 200 - 5))
+            topbar.screen.width - 200))
     }
 
     Binding {
@@ -326,13 +332,17 @@ Bar {
         value: topbar.implicitHeight
     }
 
-    // Centre the brightness and speaker sliders under their pills.
+    // Brightness and speaker sliders sit under their pills and match width.
+    Binding {
+        target: Brightness
+        property: "menuWidth"
+        value: brightnessPill.width
+    }
+
     Binding {
         target: Brightness
         property: "menuLeftMargin"
-        value: Math.max(5, Math.min(
-            rightRow.x + brightnessPill.x + brightnessPill.width / 2 - 25,
-            topbar.screen.width - 50 - 5))
+        value: rightRow.x + brightnessPill.x
     }
 
     Binding {
@@ -343,10 +353,14 @@ Bar {
 
     Binding {
         target: Speaker
+        property: "menuWidth"
+        value: speakerPill.width
+    }
+
+    Binding {
+        target: Speaker
         property: "menuLeftMargin"
-        value: Math.max(5, Math.min(
-            rightRow.x + speakerPill.x + speakerPill.width / 2 - 25,
-            topbar.screen.width - 50 - 5))
+        value: rightRow.x + speakerPill.x
     }
 
     Binding {

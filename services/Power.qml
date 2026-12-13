@@ -18,13 +18,13 @@ Singleton {
     // power pill so the menu always sits directly underneath the pill.
     property int menuWidth: 44
     property int menuTopMargin: 35
-    property int menuRightMargin: 5
+    property int menuLeftMargin: 5
 
     // Geometry of the battery profile dropdown. shell.qml binds these to the
     // bar and battery pill so it sits directly underneath that pill.
     property int profileMenuWidth: 44
     property int profileMenuTopMargin: 35
-    property int profileMenuRightMargin: 5
+    property int profileMenuLeftMargin: 5
 
     // Index of the highlighted power option: 0 = lock, 1 = poweroff, 2 = reboot.
     property int selectedIndex: 0
@@ -226,12 +226,12 @@ Singleton {
 
         anchors {
             top: true
-            right: true
+            left: true
         }
 
         margins {
             top: root.menuTopMargin
-            right: root.menuRightMargin
+            left: root.menuLeftMargin
         }
 
         // Close when the user clicks anywhere outside the menu or the bar.
@@ -349,12 +349,12 @@ Singleton {
 
         anchors {
             top: true
-            right: true
+            left: true
         }
 
         margins {
             top: root.profileMenuTopMargin
-            right: root.profileMenuRightMargin
+            left: root.profileMenuLeftMargin
         }
 
         // Close when the user clicks anywhere outside the menu or the bar.

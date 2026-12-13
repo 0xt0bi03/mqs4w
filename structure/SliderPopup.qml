@@ -30,7 +30,8 @@ PanelWindow {
     // Emitted while the slider is moved. The owning service applies the value.
     signal moved(real value)
 
-    readonly property int panelWidth: 50
+    // Width is bound to the owning pill's width so the popup lines up with it.
+    property int panelWidth: 50
     readonly property int panelHeight: 150
     readonly property int frameBorder: 3
 

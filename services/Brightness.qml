@@ -26,6 +26,7 @@ Singleton {
     // directly underneath the brightness pill.
     property int menuTopMargin: 35
     property int menuLeftMargin: 5
+    property int menuWidth: 50
 
     // Latest value requested while a brightnessctl write is in flight.
     property int pendingBrightness: -1
@@ -120,6 +121,7 @@ Singleton {
         from: 1
         to: 100
 
+        panelWidth: root.menuWidth
         menuTopMargin: root.menuTopMargin
         menuLeftMargin: root.menuLeftMargin
 

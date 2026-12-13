@@ -41,6 +41,7 @@ Singleton {
     // directly underneath the speaker pill.
     property int menuTopMargin: 35
     property int menuLeftMargin: 5
+    property int menuWidth: 50
 
     function openMenu() { Popups.open("speaker") }
     function closeMenu() { Popups.close("speaker") }
@@ -95,6 +96,7 @@ Singleton {
         from: 0
         to: 100
 
+        panelWidth: root.menuWidth
         menuTopMargin: root.menuTopMargin
         menuLeftMargin: root.menuLeftMargin
 

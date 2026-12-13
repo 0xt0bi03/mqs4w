@@ -390,7 +390,7 @@ Singleton {
                             width: 22
                             height: 22
                             color: "transparent"
-                            border.width: 1
+                            border.width: 0
                             border.color: Gruvboxd.purpleBright
 
                             Text {
@@ -415,7 +415,7 @@ Singleton {
                             width: 60
                             height: 22
                             color: "transparent"
-                            border.width: 1
+                            border.width: 0
                             border.color: Gruvboxd.purpleBright
 
                             Row {
@@ -483,7 +483,7 @@ Singleton {
                     anchors.top: header.bottom
                     anchors.left: content.left
                     anchors.right: content.right
-                    height: 1
+                    height: 0
                     color: Gruvboxd.purpleBright
                 }
 
@@ -549,7 +549,7 @@ Singleton {
                     anchors.top: connectedSection.bottom
                     anchors.left: content.left
                     anchors.right: content.right
-                    height: 1
+                    height: 0
                     color: Gruvboxd.purpleBright
                 }
 
