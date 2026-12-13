@@ -1,5 +1,0 @@
-module lockscreen
-
-singleton Lockscreen 1.0 Lockscreen.qml
-AsciiClock 1.0 AsciiClock.qml
-LockButton 1.0 LockButton.qml

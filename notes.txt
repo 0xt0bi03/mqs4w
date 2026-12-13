@@ -21,3 +21,11 @@ things to add in install script:
         - gruvbox theme installed
     d. neovim
         - lazyvim
+
+
+
+
+
+1. kitty config
+2. fastfetch config
+3. bashrc

@@ -1,3 +1,0 @@
-module themes
-
-singleton Gruvboxd 1.0 Gruvboxd.qml
