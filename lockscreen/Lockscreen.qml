@@ -49,7 +49,7 @@ Singleton {
 
     // The typed password is replaced by these glyphs, cycling if necessary.
     readonly property var passwordIcons: [
-        "\uf0c8", "\uf111", "\ueb71", "\uf005", "\ue24f"
+        "\uf0c8", "\uf111", "\uf005", "\ue24f"
     ]
 
     // Width of one password glyph plus a small gap. The Nerd Font icons are
@@ -285,7 +285,7 @@ Singleton {
                 source: wallpaper
                 autoPaddingEnabled: false
                 blurEnabled: true
-                blur: 0.9
+                blur: 0.8
                 blurMax: 80
                 saturation: 0.35
                 brightness: -0.22
@@ -295,18 +295,19 @@ Singleton {
             Rectangle {
                 anchors.fill: parent
                 color: Gruvboxd.bg0_h
+                // color: "transparent"
                 opacity: 0.72
             }
 
             // Thin frame around the whole screen, as in the reference.
-            Rectangle {
-                anchors.fill: parent
-                anchors.margins: 12
-                color: "transparent"
-                border.width: 2
-                border.color: Gruvboxd.fg0
-                opacity: 0.35
-            }
+            // Rectangle {
+            //     anchors.fill: parent
+            //     anchors.margins: 12
+            //     color: "transparent"
+            //     border.width: 0
+            //     border.color: Gruvboxd.fg0
+            //     opacity: 0.35
+            // }
 
             // Clicking anywhere outside the password field keeps it focused.
             MouseArea {
@@ -327,8 +328,9 @@ Singleton {
 
                     width: root.columnWidth
                     height: 190
-                    color: Gruvboxd.bg0_s
-                    border.width: 3
+                    // color: Gruvboxd.bg0_s
+                    color: "transparent"
+                    border.width: 0
                     border.color: Gruvboxd.fg0
 
                     AsciiClock {
@@ -352,11 +354,12 @@ Singleton {
                         id: passwordPanel
 
                         anchors.centerIn: parent
-                        width: 200
+                        width: 250
                         height: 40
-                        color: Gruvboxd.bg0_s
-                        border.width: 3
-                        border.color: Gruvboxd.fg0
+                        // color: Gruvboxd.bg0_s
+                        color: "transparent"
+                        border.width: 0
+                        border.color: Gruvboxd.aquaBright
                         clip: true
 
                         Row {

@@ -22,7 +22,7 @@ Item {
         height: 30
         anchors.horizontalCenter: parent.horizontalCenter
         color: hover.hovered ? root.accentColor : "transparent"
-        border.width: 2
+        border.width: 0
         border.color: root.accentColor
 
         Text {
@@ -30,7 +30,7 @@ Item {
             text: root.icon
             color: hover.hovered ? Gruvboxd.bg0_s : root.accentColor
             font.family: root.fontfam
-            font.pixelSize: 14
+            font.pixelSize: 20
             font.bold: true
         }
     }
@@ -47,7 +47,7 @@ Item {
         text: root.label
         color: root.accentColor
         font.family: root.fontfam
-        font.pixelSize: 11
+        font.pixelSize: 14
         font.bold: true
     }
 
