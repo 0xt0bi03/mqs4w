@@ -374,30 +374,3 @@ Bar {
     // pill is seen by that pill instead of counting as an outside click.
     Component.onCompleted: Popups.barWindow = topbar
 }
-
-
-        // Placeholder disk reading until a disk service exists.
-        // Pill {
-        //     icon: Icons.disk
-        //     label: ""
-
-        //     fontfam: topbar.fontfam
-        //     implicitHeight: topbar.implicitHeight - 2
-
-        //     bordercolor: Gruvboxd.purpleBright
-        //     iconcolor: Gruvboxd.purpleBright
-        //     textcolor: Gruvboxd.fg0
-        // }
-
-
-        // Pill {
-        //     icon: Icons.calendar
-
-        //     fontfam: topbar.fontfam
-        //     implicitHeight: topbar.implicitHeight - 2
-
-        //     color: Gruvboxd.bg
-        //     textcolor: Gruvboxd.fg0
-        //     iconcolor: Gruvboxd.fg0
-        //     bordercolor: Gruvboxd.fg0
-        // }
