@@ -5,7 +5,7 @@ Row {
 
     // left | center | right (any other value falls back to center)
     property string align: "center"
-    property int edgeMargin: 5
+    property int edgeMargin: 8
 
     spacing: 6
 

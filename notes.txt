@@ -1,0 +1,31 @@
+notes for install.sh
+
+
+1. install the quickshell
+2. 
+
+
+things to add in install script:
+1. shell installation
+    1.a. qml files
+    1.b. dependent qml files
+2. hyprland configuration
+    2.a. separate hyprland config
+    2.b. editing main hyprland config to add my config file
+3. installation of apps
+    a. Kitty
+        - setting kitty conf
+    b. fastfetch
+        - setting ff conf
+    c. vscode
+    d. neovim
+        - lazyvim
+
+
+
+
+▄▀▀▀▄ ▄▀▀▀▄       ▄█  █▀▀▀▀    ▄▀▀▀▄ ▄▀▀▀▄      █▀▀▀▄ █▄ ▄█
+▓ ▐▌▓     ▓ ▀▀  ▄▀ ▓  ▓▄▄▄  ▀▀    ▄▀     ▓      ▓   █ ▓ ▀ ▓
+▒▐▌ ▒   ▀▀▄ ▄▄ ▀▀▀▀▒▀     ▒ ▄▄  ▄▀     ▀▀▄      ▒ ▀▀  ▒   ▒
+░   ░ ▄   ░        ░  ▄   ░    ░     ▄   ░      ░     ░   ░
+ ▀▀▀   ▀▀▀         ▀   ▀▀▀     ▀▀▀▀▀  ▀▀▀       ▀     ▀   ▀

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "launcher"
+import "lockscreen"
 import "services"
 import "structure"
 import "themes"
@@ -17,6 +18,10 @@ Bar {
     // Keep the wallpaper picker singleton instantiated so its IPC target and
     // keybind work even though it has no pill.
     readonly property var wallpaperSwitcher: Wall_switcher
+
+    // Lockscreen overlay. Instantiated here so SUPER + L can reach its IPC
+    // target even though it has no pill.
+    readonly property var lockScreen: Lockscreen
 
     // Floating application launcher, hidden until toggled.
     Launcher {
