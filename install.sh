@@ -11,6 +11,9 @@
 #   3. Apps       kitty (conf replaced), fastfetch (conf replaced),
 #                 VS Code (+ Gruvbox theme extension), Neovim/LazyVim
 #                 (whole ~/.config/nvim tree replaced).
+#   4. Shell      fish (new default shell) + Oh My Posh with the custom
+#                 theme from ohmyposh/theme.omp.json, wired into fish's
+#                 config.fish.
 #
 # The copies in this repo hardcode the author's clone path
 # (/home/tharunn/Projects/mqs4w/...). Because of that, paths are rewritten
@@ -40,6 +43,12 @@ QS_DIR="$HOME/.config/quickshell/mqs4w"
 HYPR_SRC="$REPO_DIR/hypr"
 HYPR_DIR="$HOME/.config/hypr/mqs4w"
 MAIN_HYPR="$HOME/.config/hypr/hyprland.lua"
+
+FISH_SRC="$REPO_DIR/fish"
+FISH_DIR="$HOME/.config/fish"
+POSH_THEME_SRC="$REPO_DIR/ohmyposh/theme.omp.json"
+POSH_THEME_DIR="$HOME/.config/ohmyposh"
+POSH_BIN_DIR="$HOME/.local/bin"
 
 LEGACY_PREFIX="/home/tharunn/Projects/mqs4w"   # hardcoded in the repo files
 
@@ -92,7 +101,7 @@ rewrite_paths() {
 }
 
 usage() {
-    sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    awk 'NR>=2 && /^set -euo/{exit} NR>=2{print}' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 # --------------------------------------------------------------------------
@@ -133,6 +142,8 @@ install_packages() {
         fastfetch               # 3.b
         neovim                  # 3.d
         code                    # 3.c (VS Code)
+        fish                    # 4. default shell
+        eza                     # fish config.fish aliases ls -> eza
         python-gobject gtk3     # wall_switcher/folder_picker.py
         git                     # LazyVim fallback (3.d)
     )
@@ -300,6 +311,138 @@ install_neovim() {
 }
 
 # --------------------------------------------------------------------------
+# 4. Oh My Posh binary. Not in the official repos, so use the official
+# installer script into ~/.local/bin (skipped if already present).
+# --------------------------------------------------------------------------
+
+install_oh_my_posh() {
+    if command -v oh-my-posh >/dev/null 2>&1 || [[ -x $POSH_BIN_DIR/oh-my-posh ]]; then
+        log "oh-my-posh already installed; skipping"
+        return 0
+    fi
+
+    confirm "Install Oh My Posh into $POSH_BIN_DIR via the official installer?" || {
+        warn "skipping oh-my-posh binary (theme/config will still be installed)"
+        return 0
+    }
+
+    log "installing Oh My Posh -> $POSH_BIN_DIR/oh-my-posh"
+    mkdir -p "$POSH_BIN_DIR"
+    if curl -fsSL https://ohmyposh.dev/install.sh | bash -s -- -d "$POSH_BIN_DIR"; then
+        log "oh-my-posh installed: $(~/.local/bin/oh-my-posh version 2>/dev/null || echo unknown version)"
+    else
+        warn "oh-my-posh installer failed (offline?). Install manually later:"
+        warn "  curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin"
+        warn "  # or from the AUR: yay -S oh-my-posh-bin"
+    fi
+}
+
+# --------------------------------------------------------------------------
+# 4. Fish config + the custom Oh My Posh theme.
+#    config.fish  -> ~/.config/fish/config.fish (+ functions/)
+#    theme.omp.json -> ~/.config/ohmyposh/theme.omp.json
+# --------------------------------------------------------------------------
+
+install_fish_and_posh() {
+    # Oh My Posh theme.
+    if [[ -f $POSH_THEME_SRC ]]; then
+        log "installing Oh My Posh theme -> $POSH_THEME_DIR/theme.omp.json"
+        backup "$POSH_THEME_DIR/theme.omp.json"
+        mkdir -p "$POSH_THEME_DIR"
+        cp -a "$POSH_THEME_SRC" "$POSH_THEME_DIR/theme.omp.json"
+    else
+        warn "ohmyposh/theme.omp.json missing in repo; skipping theme install"
+    fi
+
+    # Fish config.
+    log "installing fish config -> $FISH_DIR/config.fish"
+    backup "$FISH_DIR/config.fish"
+    backup "$FISH_DIR/functions"
+    mkdir -p "$FISH_DIR/functions"
+
+    if [[ -f $FISH_SRC/config.fish ]]; then
+        cp -a "$FISH_SRC/config.fish" "$FISH_DIR/config.fish"
+        if [[ -d $FISH_SRC/functions ]]; then
+            cp -a "$FISH_SRC/functions/." "$FISH_DIR/functions/"
+        fi
+    else
+        warn "fish/config.fish missing in repo; generating a minimal one"
+        cat > "$FISH_DIR/config.fish" <<'EOF'
+# Disable default greeting
+set -g fish_greeting ""
+
+# Oh My Posh
+fish_add_path $HOME/.local/bin
+oh-my-posh init fish --config ~/.config/ohmyposh/theme.omp.json | source
+EOF
+    fi
+
+    # oh-my-posh lives in ~/.local/bin, which a fresh fish may not have on
+    # PATH yet: make sure it is added before the `oh-my-posh init` line.
+    if ! grep -q 'fish_add_path.*\.local/bin' "$FISH_DIR/config.fish"; then
+        if grep -q '^oh-my-posh init' "$FISH_DIR/config.fish"; then
+            sed -i 's|^oh-my-posh init|fish_add_path $HOME/.local/bin\n&|' "$FISH_DIR/config.fish"
+            log "added ~/.local/bin to fish PATH in config.fish"
+        else
+            cat >> "$FISH_DIR/config.fish" <<'EOF'
+
+# Oh My Posh
+fish_add_path $HOME/.local/bin
+oh-my-posh init fish --config ~/.config/ohmyposh/theme.omp.json | source
+EOF
+            log "appended Oh My Posh init to config.fish"
+        fi
+    fi
+
+    if ! command -v oh-my-posh >/dev/null 2>&1 && [[ ! -x $POSH_BIN_DIR/oh-my-posh ]]; then
+        warn "oh-my-posh binary not found; the prompt will not render until it is installed"
+    fi
+}
+
+# --------------------------------------------------------------------------
+# 4. Make fish the user's default shell (chsh).
+# --------------------------------------------------------------------------
+
+make_fish_default() {
+    local fish_bin
+    fish_bin=$(command -v fish || true)
+    if [[ -z $fish_bin ]]; then
+        warn "fish not found; skipping default-shell change (install fish first, e.g. without --no-packages)"
+        return 0
+    fi
+
+    local target_user=${SUDO_USER:-$USER}
+    local current
+    current=$(getent passwd "$target_user" | cut -d: -f7)
+
+    if [[ $current == "$fish_bin" ]]; then
+        log "default shell is already fish ($fish_bin)"
+        return 0
+    fi
+
+    # chsh refuses shells that are not listed in /etc/shells.
+    if ! grep -qxF "$fish_bin" /etc/shells; then
+        log "registering $fish_bin in /etc/shells"
+        echo "$fish_bin" | sudo tee -a /etc/shells >/dev/null
+    fi
+
+    confirm "Set fish ($fish_bin) as the default shell for $target_user?" || {
+        warn "keeping current default shell: $current"
+        return 0
+    }
+
+    log "setting default shell to fish for $target_user"
+    sudo chsh -s "$fish_bin" "$target_user"
+
+    current=$(getent passwd "$target_user" | cut -d: -f7)
+    if [[ $current == "$fish_bin" ]]; then
+        log "default shell is now fish (applies to new terminal/login sessions)"
+    else
+        warn "default shell is still $current; run manually: sudo chsh -s $fish_bin $target_user"
+    fi
+}
+
+# --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
 
@@ -307,6 +450,7 @@ log "mqs4w installer"
 log "repo:  $REPO_DIR"
 log "shell: $QS_DIR"
 log "hypr:  $HYPR_DIR (fragment), $MAIN_HYPR (main)"
+log "fish:  $FISH_DIR/config.fish + Oh My Posh theme $POSH_THEME_DIR/theme.omp.json (fish becomes the default shell)"
 
 confirm "Install mqs4w from $REPO_DIR?" || { log "aborted"; exit 0; }
 
@@ -314,6 +458,7 @@ if [[ $SKIP_PACKAGES -eq 1 ]]; then
     log "skipping package installation (--no-packages)"
 else
     install_packages
+    install_oh_my_posh
 fi
 
 install_shell
@@ -322,10 +467,13 @@ hook_into_main_config
 install_kitty
 install_fastfetch
 install_neovim
+install_fish_and_posh
+make_fish_default
 
 log "done."
 log "backups (if any): $BACKUP_DIR"
 log "next steps:"
 log "  1. reload Hyprland config:  hyprctl reload"
 log "  2. (re)start the shell:     qs -p $QS_DIR"
-log "  3. log out and back in for the autostart to take over"
+log "  3. log out and back in for the autostart + fish default shell to take over"
+log "  4. open a new terminal to get the fish + Oh My Posh prompt"

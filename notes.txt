@@ -1,3 +1,5 @@
 adjust the install.sh
     - install fish shell
-    - install oh
+    - install oh-my-posh
+        - setup the custom config from the repo
+    
