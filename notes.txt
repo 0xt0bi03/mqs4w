@@ -1,30 +1,3 @@
-create an install.sh script. write the script covering all the demands below.
-the install script is to install the cloned repo if someone cloned this and ran the script. 
-
-things to add in install script:
-1. shell installation
-    1.a. qml files
-    1.b. dependent qml files
-    [everything with correct pathways]
-2. hyprland configuration
-    2.a. separate hyprland config with correct paths
-    2.b. editing main hyprland config to add my config file
-3. installation of apps
-    a. Kitty
-        - setting kitty conf [replacing the conf file with the file in repo]
-    b. fastfetch
-        - setting ff conf [replacing the conf file with the file in repo]
-    c. vscode
-        - install gruvbox theme[extension id: jdinhlife.gruvbox]
-    d. neovim
-        - lazyvim [replacing the whole file tree with the file in repo]
-
-
-
-
-
-
-debug the install script. make it as per the steps below:
-
-1. install:
-    - git, curl, base-devel, quickshell, kitty, fastfetch.
+adjust the install.sh
+    - install fish shell
+    - install oh
