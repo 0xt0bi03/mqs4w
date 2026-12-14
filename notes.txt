@@ -20,9 +20,3 @@ things to add in install script:
         - lazyvim [replacing the whole file tree with the file in repo]
 
 
-
-
-
-1. kitty config
-2. fastfetch config
-3. bashrc
