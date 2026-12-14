@@ -20,3 +20,11 @@ things to add in install script:
         - lazyvim [replacing the whole file tree with the file in repo]
 
 
+
+
+
+
+debug the install script. make it as per the steps below:
+
+1. install:
+    - git, curl, base-devel, quickshell, kitty, fastfetch.
