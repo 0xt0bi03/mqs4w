@@ -10,7 +10,9 @@
 #                 autostart the shell and require the fragment.
 #   3. Apps       kitty (conf replaced), fastfetch (conf replaced),
 #                 VS Code (+ Gruvbox theme extension), Neovim/LazyVim
-#                 (whole ~/.config/nvim tree replaced).
+#                 (whole ~/.config/nvim tree replaced), and the repo's
+#                 default wallpaper -> ~/Pictures/Wallpapers/ (created
+#                 if missing; applied via awww when the daemon runs).
 #   4. Shell      fish (new default shell) + Oh My Posh with the custom
 #                 theme from ohmyposh/theme.omp.json, wired into fish's
 #                 config.fish.
@@ -49,6 +51,9 @@ FISH_DIR="$HOME/.config/fish"
 POSH_THEME_SRC="$REPO_DIR/ohmyposh/theme.omp.json"
 POSH_THEME_DIR="$HOME/.config/ohmyposh"
 POSH_BIN_DIR="$HOME/.local/bin"
+
+WP_SRC="$REPO_DIR/wallpapers"
+WP_DIR="$HOME/Pictures/Wallpapers"
 
 LEGACY_PREFIX="/home/tharunn/Projects/mqs4w"   # hardcoded in the repo files
 
@@ -311,6 +316,44 @@ install_neovim() {
 }
 
 # --------------------------------------------------------------------------
+# 3.e Wallpapers: copy the repo's default wallpaper(s) into
+# ~/Pictures/Wallpapers (creating it if needed) and apply the first one
+# with awww when the daemon is already running.
+# --------------------------------------------------------------------------
+
+install_wallpapers() {
+    if [[ ! -d $WP_SRC ]] || [[ -z $(find "$WP_SRC" -maxdepth 1 -type f | head -1) ]]; then
+        warn "no default wallpaper in $WP_SRC; skipping"
+        return 0
+    fi
+
+    log "installing default wallpaper(s) -> $WP_DIR"
+    mkdir -p "$WP_DIR"
+
+    local copied=() file name
+    while IFS= read -r file; do
+        name=$(basename -- "$file")
+        backup "$WP_DIR/$name"    # keep any same-name file already there
+        cp -a "$file" "$WP_DIR/$name"
+        copied+=("$WP_DIR/$name")
+        log "wallpaper: $WP_DIR/$name"
+    done < <(find "$WP_SRC" -maxdepth 1 -type f | sort)
+
+    local default_wp=${copied[0]}
+    if command -v awww >/dev/null 2>&1 && awww query >/dev/null 2>&1; then
+        if confirm "Set $default_wp as the current wallpaper (awww)?"; then
+            if awww img "$default_wp"; then
+                log "wallpaper set: $default_wp"
+            else
+                warn "failed to set wallpaper via awww (is awww-daemon running?)"
+            fi
+        fi
+    else
+        log "awww daemon not running; $default_wp is in place for the wallpaper switcher"
+    fi
+}
+
+# --------------------------------------------------------------------------
 # 4. Oh My Posh binary. Not in the official repos, so use the official
 # installer script into ~/.local/bin (skipped if already present).
 # --------------------------------------------------------------------------
@@ -467,6 +510,7 @@ hook_into_main_config
 install_kitty
 install_fastfetch
 install_neovim
+install_wallpapers
 install_fish_and_posh
 make_fish_default
 
