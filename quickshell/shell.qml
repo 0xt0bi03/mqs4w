@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import "launcher"
 import "lockscreen"
+import "screenshot"
 import "services"
 import "structure"
 import "themes"
@@ -30,6 +31,45 @@ Bar {
         screen: topbar.screen
     }
 
+    // Screenshot tool: dim layer + horizontal options window. Instantiated
+    // here so their IPC/selection state exists before the pill is clicked.
+    ScDim {
+        id: scDim
+
+        screen: topbar.screen
+        // Selection overlay only: hidden while the options window is shown
+        // (its exclusive keyboard focus would fight the options' focus grab).
+        visible: Screenshot.mode === "selecting"
+        regionActive: Screenshot.mode === "selecting"
+        pendingBox: Screenshot.pendingGeometry !== ""
+            ? scDim.parseGeometry(Screenshot.pendingGeometry) : null
+
+        onRegionPicked: geometry => Screenshot.regionPicked(geometry)
+        onCancelled: Screenshot.cancelTool()
+    }
+
+    ScOptions {
+        id: scOptions
+
+        screen: topbar.screen
+    }
+
+    // Enter confirms a pending region selection. Kept on the bar so it works
+    // regardless of which popup currently holds keyboard focus.
+    Shortcut {
+        sequence: "Return"
+        context: Qt.ApplicationShortcut
+
+        onActivated: Screenshot.confirmSelection()
+    }
+
+    Shortcut {
+        sequence: "Enter"
+        context: Qt.ApplicationShortcut
+
+        onActivated: Screenshot.confirmSelection()
+    }
+
     // Clicking empty bar space counts as an outside click too. Pills sit above
     // this and handle their own clicks.
     MouseArea {
@@ -39,6 +79,7 @@ Bar {
 
     // left row
     Rows {
+        id: leftRow
         align: "left"
 
         // Launcher button.
@@ -131,6 +172,29 @@ Bar {
                         }
                     }
                 }
+            }
+        }
+
+        // Screenshot button, immediately right of the workspace counter.
+        // Clicking it dims the screen, shows the options window beside the
+        // pill, and on entry starts the region selection.
+        Pill {
+            id: screenshotPill
+
+            icon: Icons.screenshot
+            clickable: true
+
+            fontfam: topbar.fontfam
+            implicitHeight: topbar.implicitHeight - 2
+
+            bordercolor: Gruvboxd.yellowBright
+            iconcolor: Gruvboxd.fg
+            textcolor: Gruvboxd.fg
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Screenshot.togglePill()
             }
         }
     }
@@ -368,6 +432,33 @@ Bar {
         target: Speaker
         property: "menuTopMargin"
         value: topbar.implicitHeight
+    }
+
+    // Screenshot options window: horizontally beside the screenshot pill,
+    // vertically aligned with it within the bar (not below the bar).
+    Binding {
+        target: Screenshot
+        property: "menuWidth"
+        value: 80
+    }
+
+    Binding {
+        target: Screenshot
+        property: "menuHeight"
+        value: screenshotPill.height
+    }
+
+    Binding {
+        target: Screenshot
+        property: "menuTopMargin"
+        value: Math.round((topbar.implicitHeight - screenshotPill.height) / 2
+            + screenshotPill.y)
+    }
+
+    Binding {
+        target: Screenshot
+        property: "menuLeftMargin"
+        value: leftRow.x + screenshotPill.x + screenshotPill.width + 6
     }
 
     // Popups whitelist the bar window in their focus grab so clicking another

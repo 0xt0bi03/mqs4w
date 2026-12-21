@@ -1,0 +1,15 @@
+create a directory "screenshot". inside that directory, create screenshot.qml. in that file. Create a pill to the left row. the pill should be clickable. the pill contains "󰄀: as icon. when clicked, the screen goes darker, and the cursor changes to pointer for rectangular selection. a small floating window appears right next to the pill on top of the darkened screen. the window height is as same as pill's height. the width can be 80. the floating window has 2 buttons[just like power floating window, but horizontal.]. the buttons contain ["", ""]as their icons. the first one commands to capture the entire screen for screenshot. the second one gives the option to capture any particular window that is opened.
+
+upon clicking the screenshot pill, the screen automatically goes to selection tool for selecting a crop of a screen for screenshot. with that floating window. and upon clicked the first icon in the options, the entire screen is taken screenshot. the second option lets the user to select a window and upon clicked, the window is taken screenshot.
+
+in the screenshot.qml write the logic for taking the screenshot.
+create a sc_options.qml in the same directory as screenshot.qml, in sc_options.qml, create the floating options window.
+
+background technologies:
+    - grim: for capturing the screen
+    - slurp: for selecting rectangular area
+
+important:
+    after the rectangular selection is done. the tool should wait for user confirmation. the confirmation is "Enter" key aka the return key. when only pressed. the screenshot gets saved. [this is only for partial selection. for window selection and whole screen screenshot, no need for confirmation.]
+
+edit shell.qml for the pill, and connect the files accordingly.

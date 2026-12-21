@@ -19,6 +19,11 @@ Singleton {
     // Wallpaper picker
     readonly property string search: "\uf002"   // fa-search
 
+    // Screenshot
+    readonly property string screenshot: "󰄀"      // md-camera_image (pill)
+    readonly property string screenshotFull: "\uf50c"      // nf-fa-camera
+    readonly property string screenshotWindow: "\uf2d2"    // nf-fa-window_maximize-o
+
     // System status
     readonly property string wifi: "󰖩"         // md-wifi
     readonly property string wifiStrength1: "󰤟"  // md-wifi_strength_1

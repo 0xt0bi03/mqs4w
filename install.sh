@@ -156,6 +156,7 @@ install_packages() {
         neovim                  # 3.d
         code                    # 3.c (VS Code)
         eza                     # fish config.fish aliases ls -> eza
+        grim slurp              # screenshot capture + selection
         python-gobject gtk3     # wall_switcher/folder_picker.py
     )
 

@@ -1,0 +1,5 @@
+module screenshot
+
+singleton Screenshot 1.0 Screenshot.qml
+ScDim 1.0 ScDim.qml
+ScOptions 1.0 ScreenshotOptions.qml
