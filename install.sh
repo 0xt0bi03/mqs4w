@@ -3,9 +3,9 @@
 # ==============
 # Installs this cloned repo on an Arch/Hyprland system:
 #
-#   1. Shell      Quickshell config (shell.qml + every dependent .qml)
-#                 -> ~/.config/quickshell/mqs4w/, battery notification
-#                 component -> ~/.config/quickshell/notifications/
+#   1. Shell      Quickshell config (shell.qml + every dependent .qml,
+#                 including the notifications component)
+#                 -> ~/.config/quickshell/mqs4w/
 #   1.b Dunst     themed dunstrc -> ~/.config/dunst/dunstrc
 #   2. Hyprland   Fragment (binds/general/animations) -> ~/.config/hypr/mqs4w/
 #                 and the main ~/.config/hypr/hyprland.lua is edited to
@@ -43,8 +43,6 @@ REPO_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
 QS_SRC="$REPO_DIR/quickshell"
 QS_DIR="$HOME/.config/quickshell/mqs4w"
-NOTIF_SRC="$REPO_DIR/notifications"
-NOTIF_DIR="$HOME/.config/quickshell/notifications"
 
 DUNST_SRC="$REPO_DIR/dunst/dunstrc"
 DUNST_DST="$HOME/.config/dunst/dunstrc"
@@ -201,36 +199,23 @@ install_shell() {
 }
 
 # --------------------------------------------------------------------------
-# 1.b Dunst + its Quickshell notification component:
-#     dunst/dunstrc            -> ~/.config/dunst/dunstrc
-#     notifications/notification.qml -> ~/.config/quickshell/notifications/
+# 1.b Dunst: themed dunstrc -> ~/.config/dunst/dunstrc
 # --------------------------------------------------------------------------
 
 install_dunst() {
-    if [[ -f $DUNST_SRC ]]; then
-        log "installing dunst config -> $DUNST_DST"
-        backup "$DUNST_DST"
-        mkdir -p "$(dirname -- "$DUNST_DST")"
-        cp -a "$DUNST_SRC" "$DUNST_DST"
-
-        if command -v dunstctl >/dev/null 2>&1 && pgrep -x dunst >/dev/null 2>&1; then
-            dunstctl reload >/dev/null 2>&1 \
-                || warn "dunst is running; restart it to apply the new config"
-        fi
-    else
+    if [[ ! -f $DUNST_SRC ]]; then
         warn "dunst/dunstrc missing in repo; skipping dunst config"
+        return 0
     fi
 
-    # Battery notification component (loaded by shell.qml via ../notifications).
-    if [[ -d $NOTIF_SRC ]]; then
-        log "installing notifications -> $NOTIF_DIR"
-        backup "$NOTIF_DIR"
-        rm -rf "$NOTIF_DIR"
-        mkdir -p "$NOTIF_DIR"
-        cp -a "$NOTIF_SRC/." "$NOTIF_DIR/"
-        rewrite_paths "$NOTIF_DIR"
-    else
-        warn "notifications/ missing in repo; skipping battery notifications"
+    log "installing dunst config -> $DUNST_DST"
+    backup "$DUNST_DST"
+    mkdir -p "$(dirname -- "$DUNST_DST")"
+    cp -a "$DUNST_SRC" "$DUNST_DST"
+
+    if command -v dunstctl >/dev/null 2>&1 && pgrep -x dunst >/dev/null 2>&1; then
+        dunstctl reload >/dev/null 2>&1 \
+            || warn "dunst is running; restart it to apply the new config"
     fi
 }
 

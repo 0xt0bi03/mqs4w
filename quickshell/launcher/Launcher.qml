@@ -65,22 +65,40 @@ PanelWindow {
         Popups.toggle("launcher")
     }
 
+    function focusSearch() {
+        if (root.visible)
+            searchField.forceActiveFocus()
+    }
+
+    function resetSelection() {
+        list.currentIndex = list.count > 0 ? 0 : -1
+    }
+
     function moveSelection(delta) {
-        if (list.count === 0)
+        if (!root.visible || list.count === 0)
             return
 
-        let next = list.currentIndex + delta
+        let next
 
-        if (next < 0)
-            next = list.count - 1
-        else if (next >= list.count)
-            next = 0
+        if (list.currentIndex < 0)
+            next = delta > 0 ? 0 : list.count - 1
+        else {
+            next = list.currentIndex + delta
+
+            if (next < 0)
+                next = list.count - 1
+            else if (next >= list.count)
+                next = 0
+        }
 
         list.currentIndex = next
         list.positionViewAtIndex(next, ListView.Contain)
     }
 
     function launchCurrent() {
+        if (!root.visible)
+            return
+
         if (list.currentIndex < 0 || list.currentIndex >= list.count)
             return
 
@@ -98,8 +116,16 @@ PanelWindow {
             return
 
         searchField.text = ""
-        list.currentIndex = list.count > 0 ? 0 : -1
-        Qt.callLater(function() { searchField.forceActiveFocus() })
+        resetSelection()
+        Qt.callLater(root.focusSearch)
+        focusTimer.restart()
+    }
+
+    Timer {
+        id: focusTimer
+        interval: 30
+        repeat: false
+        onTriggered: root.focusSearch()
     }
 
     // Close when the user clicks anywhere outside the launcher or the bar.
@@ -113,9 +139,9 @@ PanelWindow {
     IpcHandler {
         target: "launcher"
 
-        function toggle(): void { root.toggleLauncher() }
-        function open(): void { root.showLauncher() }
-        function close(): void { root.hideLauncher() }
+        function toggle() { root.toggleLauncher() }
+        function open() { root.showLauncher() }
+        function close() { root.hideLauncher() }
     }
 
     Rectangle {
@@ -123,6 +149,32 @@ PanelWindow {
         color: "transparent"
         border.width: 3
         border.color: Gruvboxd.orangeBright
+
+        // Window-level shortcuts so arrow keys work while the search field
+        // keeps text focus (same pattern as the power dropdown).
+        Shortcut {
+            sequence: "Up"
+            enabled: root.visible
+            onActivated: root.moveSelection(-1)
+        }
+
+        Shortcut {
+            sequence: "Down"
+            enabled: root.visible
+            onActivated: root.moveSelection(1)
+        }
+
+        Shortcut {
+            sequence: "Return"
+            enabled: root.visible
+            onActivated: root.launchCurrent()
+        }
+
+        Shortcut {
+            sequence: "Enter"
+            enabled: root.visible
+            onActivated: root.launchCurrent()
+        }
 
         Shortcut {
             sequence: "Escape"
@@ -132,6 +184,8 @@ PanelWindow {
 
         TextField {
             id: searchField
+
+            focus: true
 
             anchors {
                 top: parent.top
@@ -154,11 +208,13 @@ PanelWindow {
                 border.color: Gruvboxd.orangeBright
             }
 
+            Keys.priority: Keys.BeforeItem
             Keys.onUpPressed: root.moveSelection(-1)
             Keys.onDownPressed: root.moveSelection(1)
-            Keys.onReturnPressed: root.launchCurrent()
-            Keys.onEnterPressed: root.launchCurrent()
             Keys.onEscapePressed: root.hideLauncher()
+            onAccepted: root.launchCurrent()
+
+            onTextChanged: root.resetSelection()
         }
 
         ListView {
@@ -180,7 +236,7 @@ PanelWindow {
             model: root.filteredApps
             boundsBehavior: Flickable.StopAtBounds
 
-            onCountChanged: currentIndex = count > 0 ? 0 : -1
+            onCountChanged: root.resetSelection()
 
             ScrollBar.vertical: ScrollBar {
                 id: scrollBar

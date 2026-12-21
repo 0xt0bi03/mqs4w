@@ -55,21 +55,20 @@ Bar {
     }
 
     // Battery notifications pushed through dunst (30% critical, 100% normal).
-    // The component lives at the repo root in notifications/notification.qml.
     Loader {
         id: notifications
 
         active: true
-        // Loaded via file:// because Quickshell blackholes URLs outside the
-        // config root; notifications/ lives next to quickshell/ in the repo.
-        source: "file://" + Quickshell.shellPath("../notifications/notification.qml")
+        source: Qt.resolvedUrl("notifications/notification.qml")
     }
 
     // Enter confirms a pending region selection. Kept on the bar so it works
-    // regardless of which popup currently holds keyboard focus.
+    // regardless of which popup currently holds keyboard focus. Disabled
+    // unless a selection is pending so it never steals Return from the launcher.
     Shortcut {
         sequence: "Return"
         context: Qt.ApplicationShortcut
+        enabled: Screenshot.pendingGeometry !== ""
 
         onActivated: Screenshot.confirmSelection()
     }
@@ -77,6 +76,7 @@ Bar {
     Shortcut {
         sequence: "Enter"
         context: Qt.ApplicationShortcut
+        enabled: Screenshot.pendingGeometry !== ""
 
         onActivated: Screenshot.confirmSelection()
     }

@@ -247,6 +247,14 @@ Singleton {
 
             root.selectedIndex = 0
             Qt.callLater(function() { frame.forceActiveFocus() })
+            focusTimer.restart()
+        }
+
+        Timer {
+            id: focusTimer
+            interval: 30
+            repeat: false
+            onTriggered: if (menu.visible) frame.forceActiveFocus()
         }
 
         Rectangle {
@@ -260,26 +268,43 @@ Singleton {
 
             Shortcut {
                 sequence: "Up"
+                enabled: menu.visible
                 onActivated: root.moveSelection(-1)
             }
 
             Shortcut {
                 sequence: "Down"
+                enabled: menu.visible
+                onActivated: root.moveSelection(1)
+            }
+
+            Shortcut {
+                sequence: "Left"
+                enabled: menu.visible
+                onActivated: root.moveSelection(-1)
+            }
+
+            Shortcut {
+                sequence: "Right"
+                enabled: menu.visible
                 onActivated: root.moveSelection(1)
             }
 
             Shortcut {
                 sequence: "Return"
+                enabled: menu.visible
                 onActivated: root.activateSelection()
             }
 
             Shortcut {
                 sequence: "Enter"
+                enabled: menu.visible
                 onActivated: root.activateSelection()
             }
 
             Shortcut {
                 sequence: "Escape"
+                enabled: menu.visible
                 onActivated: root.closeMenu()
             }
 
@@ -371,6 +396,14 @@ Singleton {
             root.profileSelection = root.profileIndex
             root.refreshProfile()
             Qt.callLater(function() { profileFrame.forceActiveFocus() })
+            profileFocusTimer.restart()
+        }
+
+        Timer {
+            id: profileFocusTimer
+            interval: 30
+            repeat: false
+            onTriggered: if (profileMenu.visible) profileFrame.forceActiveFocus()
         }
 
         Rectangle {
@@ -384,26 +417,43 @@ Singleton {
 
             Shortcut {
                 sequence: "Up"
+                enabled: profileMenu.visible
                 onActivated: root.moveProfileSelection(-1)
             }
 
             Shortcut {
                 sequence: "Down"
+                enabled: profileMenu.visible
+                onActivated: root.moveProfileSelection(1)
+            }
+
+            Shortcut {
+                sequence: "Left"
+                enabled: profileMenu.visible
+                onActivated: root.moveProfileSelection(-1)
+            }
+
+            Shortcut {
+                sequence: "Right"
+                enabled: profileMenu.visible
                 onActivated: root.moveProfileSelection(1)
             }
 
             Shortcut {
                 sequence: "Return"
+                enabled: profileMenu.visible
                 onActivated: root.activateProfileSelection()
             }
 
             Shortcut {
                 sequence: "Enter"
+                enabled: profileMenu.visible
                 onActivated: root.activateProfileSelection()
             }
 
             Shortcut {
                 sequence: "Escape"
+                enabled: profileMenu.visible
                 onActivated: root.closeProfileMenu()
             }
 
@@ -461,9 +511,9 @@ Singleton {
     IpcHandler {
         target: "power"
 
-        function toggle(): void { root.toggleMenu() }
-        function open(): void { root.openMenu() }
-        function close(): void { root.closeMenu() }
+        function toggle() { root.toggleMenu() }
+        function open() { root.openMenu() }
+        function close() { root.closeMenu() }
     }
 
     // Battery profile menu. Exposed over IPC for convenience; no keybind is
@@ -471,9 +521,9 @@ Singleton {
     IpcHandler {
         target: "battery_profile"
 
-        function toggle(): void { root.toggleProfileMenu() }
-        function open(): void { root.openProfileMenu() }
-        function close(): void { root.closeProfileMenu() }
+        function toggle() { root.toggleProfileMenu() }
+        function open() { root.openProfileMenu() }
+        function close() { root.closeProfileMenu() }
     }
 
     // Pick up the current profile on startup.
