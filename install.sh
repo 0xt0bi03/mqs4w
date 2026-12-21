@@ -131,26 +131,32 @@ if [[ ${EUID:-$(id -u)} -eq 0 ]]; then
 fi
 
 # --------------------------------------------------------------------------
-# 3 (packages first). Apps + everything the shell depends on at runtime.
+# Packages first: the apps below (incl. quickshell + oh-my-posh) are installed
+# before any quickshell files are copied, plus everything the shell and the
+# other configs depend on at runtime.
 # --------------------------------------------------------------------------
 
 install_packages() {
     command -v pacman >/dev/null 2>&1 \
         || die "pacman not found: this installer targets Arch-based systems."
 
+    # These apps are installed first, before any quickshell files are copied
+    # (oh-my-posh follows in install_oh_my_posh, still before install_shell).
     local pkgs=(
+        git                     # clone/tooling + LazyVim fallback (3.d)
+        curl                    # oh-my-posh installer download (4.)
         quickshell              # the shell itself (1.)
         awww                    # wallpaper daemon (lockscreen/wall switcher)
+        fastfetch               # 3.b
+        btop                    # system monitor
+        fish                    # 4. default shell
         brightnessctl           # brightness pill
         power-profiles-daemon   # battery profile menu
         kitty                   # 3.a
-        fastfetch               # 3.b
         neovim                  # 3.d
         code                    # 3.c (VS Code)
-        fish                    # 4. default shell
         eza                     # fish config.fish aliases ls -> eza
         python-gobject gtk3     # wall_switcher/folder_picker.py
-        git                     # LazyVim fallback (3.d)
     )
 
     log "installing packages: ${pkgs[*]}"
@@ -354,8 +360,10 @@ install_wallpapers() {
 }
 
 # --------------------------------------------------------------------------
-# 4. Oh My Posh binary. Not in the official repos, so use the official
+# 4. Oh My Posh binary (part of the pre-install app step, before the
+# quickshell files). Not in the official repos, so use the official
 # installer script into ~/.local/bin (skipped if already present).
+# Requires curl, which install_packages installs first.
 # --------------------------------------------------------------------------
 
 install_oh_my_posh() {
@@ -500,6 +508,8 @@ confirm "Install mqs4w from $REPO_DIR?" || { log "aborted"; exit 0; }
 if [[ $SKIP_PACKAGES -eq 1 ]]; then
     log "skipping package installation (--no-packages)"
 else
+    # Apps first (git, curl, quickshell, awww, fastfetch, btop, fish,
+    # oh-my-posh, ...), then the quickshell files.
     install_packages
     install_oh_my_posh
 fi
