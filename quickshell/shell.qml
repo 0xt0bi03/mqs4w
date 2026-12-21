@@ -54,6 +54,17 @@ Bar {
         screen: topbar.screen
     }
 
+    // Battery notifications pushed through dunst (30% critical, 100% normal).
+    // The component lives at the repo root in notifications/notification.qml.
+    Loader {
+        id: notifications
+
+        active: true
+        // Loaded via file:// because Quickshell blackholes URLs outside the
+        // config root; notifications/ lives next to quickshell/ in the repo.
+        source: "file://" + Quickshell.shellPath("../notifications/notification.qml")
+    }
+
     // Enter confirms a pending region selection. Kept on the bar so it works
     // regardless of which popup currently holds keyboard focus.
     Shortcut {
@@ -465,3 +476,4 @@ Bar {
     // pill is seen by that pill instead of counting as an outside click.
     Component.onCompleted: Popups.barWindow = topbar
 }
+
